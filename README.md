@@ -30,6 +30,11 @@ Screens:
 5. **Department:** taught vs proven for each course, the evidence mix, a draft CO attainment figure and a curriculum what-if.
 6. **Employer:** search shared passports by proven skill and send a practical challenge.
 
+## Other folders
+
+- `docs/`: idea briefs (PDF and their HTML source), the 7-slide Round 1 deck and the rendered pitch video.
+- `video/`: source of the 3-minute pitch video, built with [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML compositions rendered to MP4). Sound effects are from Pixabay (see `video/assets/sfx/CREDITS.md`).
+
 ## Run locally
 
 No build step. Open `index.html` in a browser, or serve the folder:
@@ -45,7 +50,7 @@ Next.js PWA (Bangla and English) → FastAPI → PostgreSQL with a skills graph 
 ## AI tools disclosure (rulebook §7.2)
 
 - **Claude (Anthropic)** helped draft the concept write-up and wrote the HTML, CSS and JavaScript for this static mockup. The team reviewed and edited the output.
-- This repository contains no AI-generated images, audio or video. The logo is a simple hand-specified SVG.
+- The pitch video (`docs/SkillLoop_AI_Pitch_3min.mp4`) was built with AI help (Claude writing HyperFrames code) and carries an on-screen "Made with AI tools" label. The logo is a simple hand-specified SVG.
 - Any AI tools used during the build window will be added here.
 
 ## Team
