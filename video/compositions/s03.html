@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #ffffff; }
+
+    .huge { font-size:150px; font-weight:900; letter-spacing:-0.03em; }
+    #root .acc { color:#2dd4bf; }
+
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-ground" class="ground-dark"></div>
+
+    <div id="s03-l1" class="title" style="top:380px"><span class="w">Employers</span> <span class="w">can&#x27;t</span> <span class="w">verify</span> <span class="w">a</span> <span class="w">single</span> <span class="w">skill,</span></div>
+    <div id="s03-l2" class="title" style="top:500px;color:#9fb3c8"><span class="w">so</span> <span class="w">they</span> <span class="w">ask</span> <span class="w">for</span> <span class="w">experience</span> <span class="w">instead.</span></div>
+    <div id="s03-l3" class="title" style="top:330px"><span class="w">The</span> <span class="w">gap</span> <span class="w">isn&#x27;t</span> <span class="w">only</span> <span class="w">skills.</span></div>
+    <div id="s03-l4" class="title huge" style="top:460px"><span class="w acc">{</span> <span class="w acc">It&#x27;s</span> <span class="w acc">evidence</span> <span class="w acc">}</span></div>
+
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s03-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    fadeIn(S("ground"), 0, 0.45);
+    wIn(S("l1 .w"), 0.35); wIn(S("l2 .w"), 1.6);
+    wOut([S("l1 .w"), S("l2 .w")], 3.6);
+    wIn(S("l3 .w"), 3.9); wIn(S("l4 .w"), 4.7, 0.1);
+    wOut([S("l3 .w"), S("l4 .w")], 6.7);
+
+    tl.set({}, {}, 7);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

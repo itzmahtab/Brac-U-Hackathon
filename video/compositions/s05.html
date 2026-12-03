@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .hero2 { position:absolute; left:0; right:0; text-align:center; font-size:240px; font-weight:900; letter-spacing:-0.04em; line-height:1; }
+    .lock { position:absolute; left:0; right:0; top:380px; display:flex; align-items:center; justify-content:center; gap:44px; }
+    #s05-logo { display:inline-block; }
+    #s05-name { font-size:170px; font-weight:900; letter-spacing:-0.04em; display:inline-block; }
+    #s05-name b { color:#0d9488; }
+
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div id="s05-ground" class="ground-light"></div>
+
+    <div id="s05-meet" class="hero2" style="top:400px"><span class="w">Meet</span></div>
+    <div id="s05-lock" class="lock"><span id="s05-logo"><svg viewBox="0 0 32 32" width="170" height="170"><rect width="32" height="32" rx="8" fill="#0f2a3d"/><path d="M9 20a7 7 0 1 1 7 7" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/><path d="M23 12a7 7 0 1 1-7-7" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg></span><span id="s05-name">SkillLoop <b>AI</b></span></div>
+    <div id="s05-sub" class="sub big" style="top:690px"><span class="w">Verified</span> <span class="w">skill</span> <span class="w">evidence</span> <span class="w">for</span> <span class="w">students,</span> <span class="w">departments</span> <span class="w">and</span> <span class="w">employers</span></div>
+
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s05-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    wIn(S("meet .w"), 0.15);
+    tl.to(S("meet .w"), { opacity: 0, scale: 1.3, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 1.6);
+    tl.fromTo(S("logo"), { opacity: 0, scale: 0.4, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 1.8);
+    tl.fromTo(S("name"), { opacity: 0, x: -60, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 2.05);
+    wIn(S("sub .w"), 3.2);
+    tl.to(S("lock"), { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 6.7);
+    wOut(S("sub .w"), 6.7);
+
+    tl.set({}, {}, 7);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

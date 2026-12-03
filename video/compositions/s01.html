@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .cv { position:absolute; top:250px; width:560px; height:600px; padding:44px; }
+    .cvname { font-size:34px; font-weight:700; margin-bottom:18px; }
+    .cvh { font-size:28px; font-weight:700; color:#5b7083; margin:30px 0 10px; text-transform:uppercase; letter-spacing:.08em; }
+    .cvline { font-size:32px; font-weight:400; display:flex; gap:16px; padding:10px 12px; border-radius:10px; margin:0 -12px 22px; }
+    .cvline b { font-weight:700; padding:0 4px; border-radius:6px; }
+    .ln { font-family:'JetBrains Mono', monospace; color:#94a3b8; font-size:28px; }
+    .bar { height:16px; background:#e9eef2; border-radius:8px; margin:16px 0; }
+    .w40 { width:40% } .w50 { width:50% } .w60 { width:60% } .w70 { width:70% } .w80 { width:80% }
+
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-ground" class="ground-light"></div>
+
+    <div id="s01-t1" class="title" style="top:96px"><span class="w">The</span> <span class="w">same</span> <span class="w">skills.</span></div>
+    <div id="s01-t2" class="title" style="top:96px"><span class="w">On</span> <span class="w acc">{</span> <span class="w acc">every</span> <span class="w acc">}</span> <span class="w">CV.</span></div>
+    
+    <div id="s01-cv0" class="card cv" style="left:200px">
+      <div class="cvname">CV · Student 1</div><div class="bar w60"></div><div class="bar w40"></div>
+      <div class="cvh">Skills</div>
+      <div class="cvline"><span class="ln">14</span><span id="s01-sk0">Python · <b id="s01-sql0">SQL</b> · React · Docker</span></div>
+      <div class="bar w80"></div><div class="bar w70"></div><div class="bar w50"></div><div class="bar w60"></div>
+    </div>
+    <div id="s01-cv1" class="card cv" style="left:680px">
+      <div class="cvname">CV · Rafi Ahmed</div><div class="bar w60"></div><div class="bar w40"></div>
+      <div class="cvh">Skills</div>
+      <div class="cvline"><span class="ln">14</span><span id="s01-sk1">Python · <b id="s01-sql1">SQL</b> · React · Docker</span></div>
+      <div class="bar w80"></div><div class="bar w70"></div><div class="bar w50"></div><div class="bar w60"></div>
+    </div>
+    <div id="s01-cv2" class="card cv" style="left:1160px">
+      <div class="cvname">CV · Student 3</div><div class="bar w60"></div><div class="bar w40"></div>
+      <div class="cvh">Skills</div>
+      <div class="cvline"><span class="ln">14</span><span id="s01-sk2">Python · <b id="s01-sql2">SQL</b> · React · Docker</span></div>
+      <div class="bar w80"></div><div class="bar w70"></div><div class="bar w50"></div><div class="bar w60"></div>
+    </div>
+    <div id="s01-stamp" class="pill claimed big" style="left:1010px;top:520px">CLAIMED</div>
+    <div id="s01-cap" class="sub" style="top:900px"><span class="w">Line</span> <span class="w">14</span> <span class="w">says</span> <span class="w">SQL.</span> <span class="w">Nothing</span> <span class="w">proves</span> <span class="w">it.</span></div>
+
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s01-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    [0,1,2].forEach(i => tl.fromTo(S("cv"+i), { opacity: 0.35, y: 60, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0.0 + i * 0.12));
+    wIn(S("t1 .w"), 0.3); wOut(S("t1 .w"), 2.3);
+    wIn(S("t2 .w"), 2.55);
+    tl.to([S("cv0"), S("cv2")], { opacity: 0.25, filter: "blur(4px)", duration: 0.4, ease: "power2.inOut" }, 3.1);
+    tl.to(S("cv1"), { scale: 1.08, duration: 0.5, ease: "power2.inOut" }, 3.1);
+    tl.fromTo(S("sql1"), { backgroundColor: "rgba(251,191,36,0)" }, { backgroundColor: "rgba(251,191,36,0.55)", duration: 0.3 }, 3.4);
+    tl.fromTo(S("stamp"), { opacity: 0, scale: 1.8, rotation: -8 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.35, ease: "back.out(1.4)" }, 3.7);
+    wIn(S("cap .w"), 3.9);
+    wOut([S("t2 .w"), S("cap .w")], 5.7);
+
+    tl.set({}, {}, 6);
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

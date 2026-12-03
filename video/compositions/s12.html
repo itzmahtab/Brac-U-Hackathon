@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .vp { position:absolute; left:160px; top:240px; width:1600px; height:780px; border-radius:24px; overflow:hidden; box-shadow:0 30px 90px rgba(15,42,61,.22); border:1px solid #e2e8ee; background:#f5f7f9; }
+    .vp img { position:absolute; left:0; top:0; width:1600px; display:block; transform-origin:0 0; }
+
+    .call { position:absolute; left:200px; top:770px; width:700px; padding:30px 40px; border:3px solid #0d9488; }
+    .cl1 { font-size:32px; font-weight:700; color:#0d9488; } .cl2 { font-size:72px; font-weight:900; letter-spacing:-0.03em; }
+    .cl2 span { font-size:30px; color:#5b7083; font-weight:400; letter-spacing:0; }
+
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+    <div id="s12-ground" class="ground-light"></div>
+
+    <div id="s12-t" class="title" style="top:70px"><span class="w">For</span> <span class="w acc">{</span> <span class="w acc">departments</span> <span class="w acc">}</span></div>
+    <div id="s12-t2" class="sub" style="top:165px"><span class="w">Taught</span> <span class="w">vs</span> <span class="w">proven,</span> <span class="w">per</span> <span class="w">course</span> <span class="w">outcome,</span> <span class="w">ready</span> <span class="w">for</span> <span class="w">BAETE</span> <span class="w">reports</span></div>
+    <div id="s12-shot" class="vp"><img id="s12-i0" src="assets/ui/dept_page.png" alt="Department view"><img id="s12-i1" src="assets/ui/dept_whatif.png" alt="Department view with what-if"></div>
+    <div id="s12-call" class="card call" data-layout-allow-overlap><div class="cl1">What-if: add a deployment lab</div><div class="cl2">CO3 <b id="s12-v">61%</b> <span>projected coverage</span></div></div>
+
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s12-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    function cam(sel, cx, cy, k, t, d) { const v = { scale: k / 1.25, x: -cx * k, y: -cy * k }; if (t === null) { tl.set(sel, v, 0); } else { tl.to(sel, Object.assign(v, { duration: d, ease: "power2.inOut" }), t); } }
+
+    wIn(S("t .w"), 0.15); wIn(S("t2 .w"), 0.5, 0.04);
+    cam([S("i0"), S("i1")], 100, 100, 1.48, null);
+    tl.set(S("i1"), { opacity: 0 }, 0);
+    tl.fromTo(S("shot"), { opacity: 0, y: 80, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 0.4);
+    cam([S("i0"), S("i1")], 110, 350, 2.46, 2.4, 0.7);
+    cam([S("i0"), S("i1")], 560, 400, 2.62, 5.8, 0.7);
+    tl.to(S("i1"), { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 6.8);
+    cardIn(S("call"), 7.2);
+    count(S("v"), 61, 78, 7.9, 1.2, "%");
+    tl.to([S("shot"), S("call")], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 11.7);
+    wOut([S("t .w"), S("t2 .w")], 11.7);
+
+    tl.set({}, {}, 12);
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

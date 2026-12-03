@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #ffffff; }
+
+    #root .acc { color:#2dd4bf; }
+    .node { position:absolute; top:360px; width:315px; height:330px; border-radius:24px; background:rgba(255,255,255,.07); border:2px solid rgba(94,234,212,.35); padding:30px 28px; }
+    .nn { width:56px; height:56px; border-radius:50%; background:#2dd4bf; color:#061727; font-weight:900; font-size:30px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+    .nm { font-size:36px; font-weight:900; letter-spacing:-0.01em; margin-bottom:12px; }
+    .nd { font-size:28px; color:#b6c6d6; line-height:1.35; }
+    .stack { position:absolute; left:0; right:0; top:770px; text-align:center; font-size:38px; font-weight:700; white-space:pre; }
+    .stack .w { margin:0 .08em; }
+    .s2 { top:850px; font-family:'JetBrains Mono', monospace; font-size:30px; font-weight:400; color:#9fb3c8; }
+
+  </style>
+  <div id="root" data-composition-id="s14" data-width="1920" data-height="1080">
+    <div id="s14-ground" class="ground-dark"></div>
+
+    <div id="s14-t" class="title" style="top:100px"><span class="w">Code</span> <span class="w">computes</span> <span class="w">every</span> <span class="w">score.</span></div>
+    <div id="s14-t2" class="title" style="top:200px"><span class="w acc">{</span> <span class="w acc">The</span> <span class="w acc">LLM</span> <span class="w acc">never</span> <span class="w acc">sets</span> <span class="w acc">one</span> <span class="w acc">}</span></div>
+    <div id="s14-n0" class="node" style="left:110px"><div class="nn">1</div><div class="nm">Skill extraction</div><div class="nd">CV, transcript, job posts → skill IDs, with quotes</div></div>
+    <div id="s14-n1" class="node" style="left:455px"><div class="nn">2</div><div class="nm">Code evidence</div><div class="nd">tree-sitter finds real use; file and line cited</div></div>
+    <div id="s14-n2" class="node" style="left:800px"><div class="nn">3</div><div class="nm">Adaptive check</div><div class="nd">item-response model picks the next question</div></div>
+    <div id="s14-n3" class="node" style="left:1145px"><div class="nn">4</div><div class="nm">Auto-grader</div><div class="nd">SQL and Python run in a sandbox, hidden tests</div></div>
+    <div id="s14-n4" class="node" style="left:1490px"><div class="nn">5</div><div class="nm">Explain check</div><div class="nd">rubric decides; unsure goes to a person</div></div>
+    <div id="s14-st" class="stack"><span class="w">Next.js</span> <span class="w">PWA</span> <span class="w">→</span> <span class="w">FastAPI</span> <span class="w">→</span> <span class="w">PostgreSQL</span> <span class="w">+</span> <span class="w">skills</span> <span class="w">graph</span> <span class="w">→</span> <span class="w">LLM</span> <span class="w">adapter</span></div>
+    <div id="s14-st2" class="stack s2" data-hold><span class="w">PyMuPDF</span> <span class="w">·</span> <span class="w">tree-sitter</span> <span class="w">·</span> <span class="w">Judge0</span> <span class="w">sandbox</span> <span class="w">·</span> <span class="w">IRT</span> <span class="w">engine</span> <span class="w">·</span> <span class="w">Bangla</span> <span class="w">+</span> <span class="w">English</span></div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s14-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    fadeIn(S("ground"), 0, 0.45);
+    wIn(S("t .w"), 0.3); wIn(S("t2 .w"), 1.1, 0.1);
+    [0,1,2,3,4].forEach(i => tl.fromTo(S("n"+i), { opacity: 0, x: -60, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 2.4 + i * 0.6));
+    wIn(S("st .w"), 6.4, 0.09);
+    wIn(S("st2 .w"), 7.8, 0.05);
+    tl.to([S("n0"), S("n1"), S("n2"), S("n3"), S("n4")], { opacity: 0, filter: "blur(8px)", duration: 0.25, stagger: 0.03, ease: "power3.in" }, 12.6);
+    wOut([S("t .w"), S("t2 .w"), S("st .w"), S("st2 .w")], 12.7);
+
+    tl.set({}, {}, 13);
+    window.__timelines["s14"] = tl;
+  </script>
+</template>

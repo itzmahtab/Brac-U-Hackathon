@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .srcc { position:absolute; left:130px; width:660px; height:140px; display:flex; align-items:center; gap:28px; padding:0 34px; }
+    .ic { width:84px; height:84px; border-radius:20px; background:#ccfbf1; color:#0d9488; font-weight:900; font-size:30px; display:flex; align-items:center; justify-content:center; flex:none; }
+    .sn { font-size:34px; font-weight:700; } .sd { font-size:30px; color:#5b7083; }
+    .term { position:absolute; left:900px; top:300px; width:900px; height:640px; border-radius:28px; background:#061727; padding:40px 46px; box-shadow:0 30px 80px rgba(6,23,39,.35); }
+    .th { font-family:'JetBrains Mono', monospace; color:#5eead4; font-size:28px; margin-bottom:26px; }
+    .tl { font-family:'JetBrains Mono', monospace; color:#e2e8f0; font-size:29px; margin:20px 0; white-space:nowrap; }
+    .pb { height:12px; border-radius:6px; background:#17324a; margin:4px 0 18px; overflow:hidden; }
+    .pb i { display:block; height:100%; width:100%; background:#2dd4bf; transform-origin:left; }
+
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div id="s07-ground" class="ground-light"></div>
+
+    <div id="s07-t" class="title left" style="top:110px"><span class="w">Step</span> <span class="w">1</span> <span class="w">·</span> <span class="w acc">{</span> <span class="w acc">Import</span> <span class="w acc">}</span></div>
+    <div id="s07-t2" class="sub left" style="top:210px"><span class="w">CV,</span> <span class="w">transcript</span> <span class="w">and</span> <span class="w">GitHub,</span> <span class="w">in</span> <span class="w">one</span> <span class="w">go</span></div>
+    <div id="s07-src0" class="card srcc" style="top:340px"><div class="ic">CV</div><div><div class="sn">Rafi_CV_2026.pdf</div><div class="sd">17 skill mentions</div></div></div>
+    <div id="s07-src1" class="card srcc" style="top:510px"><div class="ic">TR</div><div><div class="sn">transcript_fall26.pdf</div><div class="sd">38 courses</div></div></div>
+    <div id="s07-src2" class="card srcc" style="top:680px"><div class="ic">GH</div><div><div class="sn">github.com/rafi-sample</div><div class="sd">6 public repos</div></div></div>
+    <div id="s07-term" class="term"><div class="th">SkillLoop · evidence engine</div><div id="s07-l0" class="tl">✓  CV parsed · 17 skill mentions</div><div id="s07-l1" class="tl">✓  Transcript linked · 9 courses → skills</div><div id="s07-l2" class="tl">…  Scanning repos with tree-sitter</div><div class="pb"><i id="s07-pb"></i></div><div id="s07-l3" class="tl">✓  Evidence: shop-ui/src/Cart.jsx L12–48</div><div id="s07-l4" class="tl">✓  11 skills mapped to canonical IDs</div><div id="s07-l5" class="tl">✓  Unknown IDs rejected by validator</div></div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s07-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    wIn(S("t .w"), 0.15); wIn(S("t2 .w"), 0.6, 0.04);
+    [0,1,2].forEach(i => cardIn(S("src"+i), 0.7 + i * 0.25));
+    tl.fromTo(S("term"), { opacity: 0, x: 80, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 1.4);
+    const tt = [2.4, 3.8, 5.1, 7.8, 9.3, 10.7];
+    tt.forEach((t, i) => tl.fromTo(S("l"+i), { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "steps(28)" }, t));
+    tl.fromTo(S("pb"), { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power1.inOut" }, 5.5);
+    tl.to(S("src2"), { borderColor: "#0d9488", duration: 0.3 }, 5.5);
+    wOut([S("t .w"), S("t2 .w")], 13.65);
+    tl.to([S("src0"), S("src1"), S("src2"), S("term")], { opacity: 0, filter: "blur(8px)", duration: 0.25, stagger: 0.03, ease: "power3.in" }, 13.6);
+
+    tl.set({}, {}, 14);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>
