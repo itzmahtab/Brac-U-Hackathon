@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkillLoop AI: Round 1 Deck</title>
+<style>
+  @page { size: 338.67mm 190.5mm; margin: 0; }
+  :root {
+    --ink: #17142b; --muted: #5d5a72; --line: #dcd8ea; --soft: #f4f2fa;
+    --brand: #5b3cc4; --brand-soft: #efeafd; --accent: #c77700; --accent-soft: #fdf1df;
+    --ok: #1f7a4d; --ok-soft: #e3f6ec; --blue-soft: #e8f1ff; --risk: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font-family: "Inter", "Liberation Sans", sans-serif; font-size: 11pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 338.67mm; height: 190.5mm; padding: 13mm 16mm 11mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .num { position: absolute; right: 16mm; bottom: 6mm; font-size: 8pt; color: var(--muted); }
+  .brandmark { position: absolute; left: 16mm; bottom: 6mm; font-size: 8pt; color: var(--muted); font-weight: 600; }
+  .kicker { font-size: 9pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 0 0 2mm; }
+  h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 25pt; line-height: 1.1; margin: 0 0 4mm; letter-spacing: -.01em; }
+  h2 { font-size: 13pt; margin: 0 0 2mm; }
+  h3 { font-size: 11pt; margin: 0 0 1.2mm; }
+  p { margin: 0 0 2mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 9.2pt; }
+  .tiny { font-size: 7.6pt; }
+  ul { margin: 0; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  .grid { display: grid; gap: 5mm; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border-radius: 3mm; padding: 4.5mm 5mm; background: var(--soft); }
+  .card.brand { background: var(--brand-soft); }
+  .card.line { background: #fff; border: 1px solid var(--line); }
+  .stat { font-family: "Inter Display", "Inter", sans-serif; font-size: 30pt; font-weight: 750; color: var(--brand); line-height: 1; margin-bottom: 1.5mm; }
+  .stat.accent { color: var(--accent); }
+  .src { font-size: 7.2pt; color: var(--muted); margin-top: 1.5mm; }
+  .fill { background: #fff3a6; border: 1.5px dashed #c9a400; border-radius: 1.5mm; padding: 0 1.5mm; font-weight: 650; color: #6b5600; }
+  .fillbox { background: #fffbe0; border: 1.5px dashed #c9a400; border-radius: 3mm; padding: 4mm 5mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { text-align: left; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; }
+  td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+  td.num, th.num { text-align: right; }
+  .yes { color: var(--ok); font-weight: 700; } .no { color: #9a97ad; } .part { color: var(--accent); font-weight: 650; }
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .rung { border-radius: 3mm; padding: 4mm; }
+  .rung b { display: block; font-size: 13pt; margin-bottom: 1mm; }
+  .rung .w { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+  .r0 { background: #eceef1; } .r1 { background: var(--accent-soft); } .r2 { background: var(--blue-soft); } .r3 { background: var(--ok-soft); }
+  .arrowrow { display: flex; align-items: center; gap: 2.5mm; flex-wrap: wrap; }
+  .pill { background: var(--brand-soft); color: var(--brand); border-radius: 10mm; padding: 1.8mm 4mm; font-weight: 650; font-size: 9.5pt; }
+  .arr { color: var(--brand); font-weight: 700; }
+  /* mockup phones */
+  .phone { background: #fff; border: 2px solid #2a2540; border-radius: 5mm; padding: 4mm 3.5mm; height: 112mm; box-shadow: 0 2mm 5mm rgba(40,20,90,.08); }
+  .phone .bar { font-size: 7.5pt; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 2mm; }
+  .phone h4 { margin: 0 0 2mm; font-size: 10.5pt; }
+  .chip { display: flex; justify-content: space-between; align-items: center; border-radius: 2mm; padding: 1.8mm 2.5mm; font-size: 8.4pt; margin-bottom: 1.6mm; }
+  .chip span.lv { font-weight: 700; font-size: 7.6pt; }
+  .chip small { display: block; font-size: 6.8pt; color: var(--muted); font-weight: 400; }
+  .meter { height: 2.6mm; background: #e7e4f3; border-radius: 2mm; overflow: hidden; margin: 1mm 0 2.5mm; }
+  .meter i { display: block; height: 100%; background: var(--brand); }
+  .code { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; background: #1d1933; color: #e6e1ff; border-radius: 2mm; padding: 2.5mm; line-height: 1.45; margin-bottom: 2mm; }
+  .btn { display: block; text-align: center; background: var(--brand); color: #fff; border-radius: 2mm; padding: 2mm; font-size: 8.4pt; font-weight: 650; margin-top: 2mm; }
+  .flag { background: #fbe9e7; color: var(--risk); }
+  .heat td { text-align: center; font-size: 7.6pt; padding: 1.2mm; border: 1px solid #fff; }
+  .h1c { background: #e3f6ec; } .h2c { background: #fdf1df; } .h3c { background: #f8d5cf; }
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+  .pipe div { background: var(--soft); border-radius: 3mm; padding: 3.5mm; font-size: 8.8pt; }
+  .pipe div b { display: block; font-size: 10pt; color: var(--brand); margin-bottom: 1mm; }
+  .cover { background: linear-gradient(150deg, #1d1240 0%, #3a2585 55%, #5b3cc4 100%); color: #fff; }
+  .cover .kicker { color: #c9b8ff; }
+  .cover .num, .cover .brandmark { color: #c9b8ff; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: PROBLEM -->
+<section class="slide cover">
+  <p class="kicker">Aethermind 2026 · Education (Edtech) · Team <span class="fill" style="color:#6b5600">[team name]</span></p>
+  <h1 style="font-size:44pt; margin-bottom:2mm;">SkillLoop AI</h1>
+  <p style="font-size:17pt; color:#efe9ff; margin-bottom:8mm;">From claimed to proven: verified skill evidence for Bangladesh's graduates.</p>
+  <div class="grid g3" style="margin-bottom:7mm;">
+    <div style="background:rgba(255,255,255,.1); border-radius:3mm; padding:5mm;"><div class="stat" style="color:#fff">13.5%</div><div class="small" style="color:#e6ddff">unemployment among tertiary-educated people in 2024, up from 12% in 2022 (BBS Labour Force Survey)</div></div>
+    <div style="background:rgba(255,255,255,.1); border-radius:3mm; padding:5mm;"><div class="stat" style="color:#ffd48a">~40%</div><div class="small" style="color:#e6ddff">of IT-sector positions remain vacant, according to BASIS (reported by The Daily Star)</div></div>
+    <div style="background:rgba(255,255,255,.1); border-radius:3mm; padding:5mm;"><div class="stat" style="color:#ffd48a">2–3 yrs</div><div class="small" style="color:#e6ddff">experience demanded by most companies even for entry-level roles (study cited by The Daily Star)</div></div>
+  </div>
+  <div style="background:#fff; color:var(--ink); border-radius:3mm; padding:5mm 6mm; max-width:270mm;">
+    <h2 style="color:var(--brand)">The problem: graduates can't prove their skills, and employers can't verify them</h2>
+    <p class="small" style="margin:0">A CV that says "Python, SQL, React" is a claim, and in 2026 AI can produce a portfolio in an afternoon. Employers can't tell who is skilled, so they ask for experience. Students don't know which gaps matter. Departments compile outcome-attainment evidence by hand, with no link to what industry needs. <b>The gap is in evidence as well as in skills.</b></p>
+  </div>
+  <div class="brandmark">SkillLoop AI · Round 1 submission</div><div class="num">1 / 7</div>
+</section>
+
+<!-- SLIDE 2: USERS & RESEARCH -->
+<section class="slide">
+  <p class="kicker">Target users &amp; research</p>
+  <h1>Three users, each missing one piece of trustworthy information</h1>
+  <div class="grid g3" style="margin-bottom:5mm;">
+    <div class="card"><h3>Students: "Which gaps actually matter?"</h3><p class="small" style="margin:0">Final-year CSE and IT students. Grades and CV keywords don't show practical skill; generic advice wastes time and money.</p></div>
+    <div class="card"><h3>Employers: "Who can actually do it?"</h3><p class="small" style="margin:0">Software SMEs hiring freshers. They screen hundreds of unverifiable CVs by hand. In a survey of 54 BASIS-linked firms, freshers were reported to lack key skills and the curriculum was called outdated (UNDP).</p></div>
+    <div class="card"><h3>Departments: "Are outcomes attained, and relevant?"</h3><p class="small" style="margin:0">BAETE outcome-based accreditation requires CO attainment evidence and PO attainment results. Many programmes find OBE difficult and compile it from mark sheets (AAEE 2023).</p></div>
+  </div>
+  <div class="fillbox">
+    <h2 style="margin-bottom:3mm;">What we heard: interviews conducted <span class="fill">[dates]</span>, n = <span class="fill">[__]</span></h2>
+    <div class="grid g4" style="gap:4mm;">
+      <div><div class="stat" style="font-size:22pt;"><span class="fill">[__]</span> / <span class="fill">[__]</span></div><div class="small">students could <b>not prove</b> at least half of their CV skills in a short task</div></div>
+      <div><div class="stat" style="font-size:22pt;"><span class="fill">[__] hrs</span></div><div class="small">faculty time per semester spent compiling CO/PO attainment (median, n = <span class="fill">[_]</span> departments)</div></div>
+      <div><div class="stat" style="font-size:22pt;"><span class="fill">[__] hrs</span></div><div class="small">employer screening time per fresher hire (median, n = <span class="fill">[_]</span> firms)</div></div>
+      <div><div class="stat" style="font-size:22pt;"><span class="fill">[__] / [__]</span></div><div class="small">departments and firms willing to join a pilot; price range heard: <span class="fill">[Tk __–__]</span></div></div>
+    </div>
+    <p class="tiny muted" style="margin:2.5mm 0 0;">Quote: "<span class="fill">[one real quote from an HR lead or department head, anonymised]</span>"</p>
+  </div>
+  <div class="brandmark">SkillLoop AI · Round 1 submission</div><div class="num">2 / 7</div>
+</section>
+
+<!-- SLIDE 3: SOLUTION -->
+<section class="slide">
+  <p class="kicker">Solution &amp; core loop</p>
+  <h1>Every skill sits on an evidence ladder, with its sources attached</h1>
+  <div class="ladder" style="margin-bottom:6mm;">
+    <div class="rung r0"><b>Claimed</b><span class="small">Listed on the CV or self-reported.</span><div class="w">Evidence weight 0.2</div></div>
+    <div class="rung r1"><b>Exposed</b><span class="small">Taught in a completed course, with grade and course outcome.</span><div class="w">Evidence weight 0.4</div></div>
+    <div class="rung r2"><b>Evidenced</b><span class="small">Found in the student's own code, with the file and lines cited.</span><div class="w">Evidence weight 0.7</div></div>
+    <div class="rung r3"><b>Proven</b><span class="small">Passed an auto-graded task and the "explain your code" check.</span><div class="w">Evidence weight 1.0</div></div>
+  </div>
+  <div class="grid g2">
+    <div>
+      <h2>The closed loop</h2>
+      <div class="arrowrow" style="margin-bottom:3mm;">
+        <span class="pill">Import CV, transcript, GitHub</span><span class="arr">→</span>
+        <span class="pill">Skill Passport</span><span class="arr">→</span>
+        <span class="pill">Role gap and plan</span><span class="arr">→</span>
+        <span class="pill">Prove it</span><span class="arr">→</span>
+        <span class="pill">Share</span>
+      </div>
+      <p class="small">Proven evidence then feeds the <b>department's attainment report</b>, which informs <b>curriculum changes</b>, which show up in the next cohort's evidence. Employer feedback updates role requirements. The whole loop is evidence-driven.</p>
+      <p class="small muted" style="margin:0">Unknown is never scored as zero. Readiness (on skills with evidence) and coverage (how much of the role has evidence) are always shown separately.</p>
+    </div>
+    <div class="grid g3" style="gap:3mm;">
+      <div class="card brand"><h3>Students</h3><p class="small" style="margin:0">Free. A passport with evidence, a prerequisite-ordered plan that fits their time, 15-minute proof tasks, and a verified link to share.</p></div>
+      <div class="card brand"><h3>Departments</h3><p class="small" style="margin:0">Cohort view of taught vs proven, a <b>draft CO/PO attainment report</b>, and a curriculum what-if.</p></div>
+      <div class="card brand"><h3>Employers</h3><p class="small" style="margin:0">Search shared passports by <b>proven</b> level, open the evidence, send a practical challenge.</p></div>
+    </div>
+  </div>
+  <div class="brandmark">SkillLoop AI · Round 1 submission</div><div class="num">3 / 7</div>
+</section>
+
+<!-- SLIDE 4: PRODUCT / USER JOURNEY -->
+<section class="slide">
+  <p class="kicker">How users use it · static mockup (sample data)</p>
+  <h1 style="font-size:22pt;">Rafi's journey: from "SQL" on a CV to SQL, Proven Level 3</h1>
+  <div class="grid g4" style="gap:5mm;">
+    <div class="phone">
+      <div class="bar"><span>Skill Passport</span><span>Rafi · CSE</span></div>
+      <h4>11 skills · 3 with evidence</h4>
+      <div class="chip r3">React<span class="lv">EVIDENCED L2<small>repo: shop-ui · Cart.jsx L12–48</small></span></div>
+      <div class="chip r1">Data structures<span class="lv">EXPOSED<small>CSE-2201 · grade A−</small></span></div>
+      <div class="chip r0">SQL<span class="lv">CLAIMED<small>CV line 14 · no code found</small></span></div>
+      <div class="chip r0">Docker<span class="lv">CLAIMED<small>CV line 15</small></span></div>
+      <div class="chip r2" style="background:#eef3ff">Python<span class="lv">EVIDENCED L2<small>repo: scraper · 3 files</small></span></div>
+      <div class="btn">Pick a target role</div>
+    </div>
+    <div class="phone">
+      <div class="bar"><span>Role gap</span><span>Sample: 85 Dhaka job posts</span></div>
+      <h4>Junior Backend Developer</h4>
+      <div class="small">Readiness (skills with evidence)</div>
+      <div class="meter"><i style="width:52%"></i></div>
+      <div class="small">Coverage (share of the role with evidence)</div>
+      <div class="meter"><i style="width:64%; background:var(--accent)"></i></div>
+      <div class="chip" style="background:#fbe9e7">1 · SQL joins<span class="lv">ASSESS NEXT</span></div>
+      <div class="chip" style="background:var(--soft)">2 · REST API design<span class="lv">GAP 2 → 3</span></div>
+      <div class="chip" style="background:var(--soft)">3 · Unit testing<span class="lv">UNKNOWN</span></div>
+      <p class="tiny muted">Plan fits 8 hrs/week · prerequisites in order</p>
+      <div class="btn">Prove SQL joins (15 min)</div>
+    </div>
+    <div class="phone">
+      <div class="bar"><span>Proof task</span><span>hidden tests 5/5 ✓</span></div>
+      <h4>SQL: customers with no orders</h4>
+      <div class="code">SELECT c.name<br>FROM customers c<br>LEFT JOIN orders o<br>&nbsp;&nbsp;ON o.cid = c.id<br>WHERE o.id IS NULL;</div>
+      <div class="chip" style="background:var(--blue-soft)">Explain: why LEFT JOIN, not INNER?<span class="lv">✓ PASS</span></div>
+      <div class="chip" style="background:var(--blue-soft)">What if orders.cid is NULL?<span class="lv">✓ PASS</span></div>
+      <div class="chip r3">SQL joins<span class="lv">PROVEN L3<small>task #142 · rubric v1.2</small></span></div>
+      <div class="btn">Update passport and plan</div>
+    </div>
+    <div class="phone">
+      <div class="bar"><span>Department view</span><span>synthetic cohort</span></div>
+      <h4>CSE-3101 Database Systems</h4>
+      <table class="heat" style="margin-bottom:2mm;">
+        <tr><td></td><td><b>Taught</b></td><td><b>Proven ≥ L2</b></td></tr>
+        <tr><td style="text-align:left">SQL joins</td><td class="h1c">Yes</td><td class="h3c">38%</td></tr>
+        <tr><td style="text-align:left">Indexing</td><td class="h1c">Yes</td><td class="h2c">55%</td></tr>
+        <tr><td style="text-align:left">Transactions</td><td class="h2c">Partly</td><td class="h3c">29%</td></tr>
+        <tr><td style="text-align:left">Deployment</td><td class="h3c">No</td><td class="h3c">n/a</td></tr>
+      </table>
+      <div class="chip" style="background:var(--soft)">CO3 attainment (draft)<span class="lv">61%</span></div>
+      <div class="chip" style="background:var(--brand-soft)">What-if: add a deployment lab<span class="lv">coverage 61% → 78%</span></div>
+      <div class="btn">Export CO/PO report (PDF)</div>
+    </div>
+  </div>
+  <div class="brandmark">SkillLoop AI · Round 1 submission</div><div class="num">4 / 7</div>
+</section>
+
+<!-- SLIDE 5: HOW IT WORKS -->
+<section class="slide">
+  <p class="kicker">Architecture &amp; feasibility</p>
+  <h1>Five AI components. Code computes every score; the LLM never sets one.</h1>
+  <div class="pipe" style="margin-bottom:5mm;">
+    <div><b>1 · Skill extraction</b>CVs, transcripts, course outlines and job posts → canonical skill IDs, each with a quoted source. Unknown IDs are rejected by a validator.</div>
+    <div><b>2 · Code evidence</b>tree-sitter parses the student's repos to find real use (joins, routes, tests); every match cites a file and line.</div>
+    <div><b>3 · Adaptive check</b>Item-response model: each next question is picked to be most informative, and the test stops once the score is precise enough.</div>
+    <div><b>4 · Auto-grader</b>SQL and Python run in a sandbox against hidden tests; rubric feedback is grounded in the test results.</div>
+    <div><b>5 · Explain check</b>Questions about the student's <i>own</i> submission; a rubric decides pass or flag; anything uncertain goes to a person to review.</div>
+  </div>
+  <div class="grid g2">
+    <div class="card line">
+      <h2>Stack and scope (10-day build, 11–20 Dec)</h2>
+      <p class="small"><b>Next.js</b> (PWA, Bangla and English) → <b>FastAPI</b> → <b>PostgreSQL</b> with a skills graph traversed in NetworkX → model adapter for the LLM, PyMuPDF, tree-sitter, a code sandbox (Judge0 or Piston) and an item-response engine.</p>
+      <p class="small" style="margin:0"><b>Demo scope:</b> one domain (CSE), 3 roles, about 40 skills from ESCO and local job posts reviewed by faculty, and Proven tasks for SQL, Python and REST. Every result is traceable to its skill, evidence, rubric and model version.</p>
+    </div>
+    <div class="card line">
+      <h2>How we'll measure it (targets, not results yet)</h2>
+      <table>
+        <tr><th>Component</th><th>Target</th><th>Test set</th></tr>
+        <tr><td>Extraction</td><td>Precision ≥ 85%, recall ≥ 75%</td><td>50 labelled skill mentions</td></tr>
+        <tr><td>Code evidence</td><td>Agreement with reviewers (κ)</td><td>20 consented repos</td></tr>
+        <tr><td>Auto-grader</td><td>Matches the faculty pass/fail</td><td>40 submissions</td></tr>
+        <tr><td>Explain check</td><td>Own vs unfamiliar code (AUC)</td><td>20 + 20 submissions</td></tr>
+        <tr><td>Usability</td><td>≥ 80% complete the core flow</td><td>5 students</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="brandmark">SkillLoop AI · Round 1 submission</div><div class="num">5 / 7</div>
+</section>
+
+<!-- SLIDE 6: BUSINESS MODEL -->
+<section class="slide">
+  <p class="kicker">Business model &amp; market</p>
+  <h1>Students free. Departments pay for evidence. Employers pay for time saved.</h1>
+  <div class="grid" style="grid-template-columns: 1.05fr 1fr; gap:6mm;">
+    <div>
+      <div class="grid g3" style="gap:3mm; margin-bottom:4mm;">
+        <div class="card"><h3>Students</h3><p class="small" style="margin:0"><b>Free core</b>, with usage quotas. No sale of student data.</p></div>
+        <div class="card brand"><h3>Departments</h3><p class="small" style="margin:0"><b>Tk 400 per student per year</b>: analytics, attainment reports, unlimited assessments.</p></div>
+        <div class="card brand"><h3>Employers</h3><p class="small" style="margin:0"><b>Tk 5,000 a month</b> for proven-level search; <b>Tk 25,000</b> per campus hiring drive.</p></div>
+      </div>
+      <table>
+        <tr><th>Unit economics per licensed student per year (assumptions)</th><th class="num">Tk</th></tr>
+        <tr><td>Revenue</td><td class="num">400</td></tr>
+        <tr><td>LLM inference + code sandbox + hosting and support</td><td class="num">≈ 125</td></tr>
+        <tr><td><b>Contribution</b></td><td class="num"><b>≈ 275 (69%)</b></td></tr>
+      </table>
+      <table style="margin-top:2mm;">
+        <tr><th>Sketch</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr>
+        <tr><td>Licensed students · paying employers</td><td class="num">3k · 30</td><td class="num">15k · 150</td><td class="num">50k · 500</td></tr>
+        <tr><td><b>Revenue (Tk crore)</b></td><td class="num"><b>≈ 0.3</b></td><td class="num"><b>≈ 1.5</b></td><td class="num"><b>≈ 5.0</b></td></tr>
+      </table>
+      <p class="tiny muted" style="margin-top:1.5mm;">Prices tested in interviews: <span class="fill">[departments: Tk __ · employers: Tk __]</span>. All figures are assumptions until the pilot.</p>
+    </div>
+    <div>
+      <h2>Market and go-to-market</h2>
+      <p class="small"><b>173 universities</b> (57 public, 116 private; UGC data). Beachhead: <b>CSE departments at private universities</b> preparing for BAETE accreditation, and competing for students. Between 2018 and 2021, 60.8% of private-university seats went unfilled. Enter through a free pilot in one department; reach employers through industry-liaison contacts and BASIS firms.</p>
+      <table>
+        <tr><th>Alternative</th><th>Proven skill evidence</th><th>Curriculum loop</th><th>Local SME price</th></tr>
+        <tr><td>Job portals (e.g. Bdjobs, LinkedIn)</td><td class="no">CV keywords</td><td class="no">No</td><td class="yes">Yes</td></tr>
+        <tr><td>Coding tests (e.g. HackerRank)</td><td class="part">Score only</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><td>Learning platforms (e.g. 10 Minute School)</td><td class="part">Completion</td><td class="no">No</td><td class="yes">Yes</td></tr>
+        <tr><td>OBE spreadsheets / LMS add-ons</td><td class="no">No</td><td class="part">Marks only</td><td class="yes">Yes</td></tr>
+        <tr style="background:var(--brand-soft)"><td><b>SkillLoop AI</b></td><td class="yes">Cited and tested</td><td class="yes">Attainment + industry</td><td class="yes">Yes</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="brandmark">SkillLoop AI · Round 1 submission</div><div class="num">6 / 7</div>
+</section>
+
+<!-- SLIDE 7: SDG, ROADMAP, TEAM -->
+<section class="slide">
+  <p class="kicker">UN SDG impact, launch plan &amp; team</p>
+  <h1>SDG 4.4: more young people with relevant, proven ICT skills</h1>
+  <div class="grid g3" style="gap:5mm; margin-bottom:5mm;">
+    <div class="card brand">
+      <h2>SDG target</h2>
+      <p class="small"><b>Target 4.4:</b> increase the number of youth and adults with relevant skills for employment and decent jobs.</p>
+      <p class="small"><b>Indicator 4.4.1:</b> proportion of youth and adults with ICT skills, by type of skill. SkillLoop measures <i>proven</i> ICT skill by type, per student.</p>
+      <p class="small" style="margin:0"><b>Secondary: Target 8.6</b>, reducing youth not in employment, education or training (tracked only with consent).</p>
+    </div>
+    <div class="card">
+      <h2>Impact metrics we record</h2>
+      <ul class="small">
+        <li>Skills moved from Claimed to Proven, per student</li>
+        <li>Pre/post practical-task results (median change, not a causal claim)</li>
+        <li>Curriculum changes adopted after attainment review</li>
+        <li>Shared passports viewed; interviews offered (with consent)</li>
+        <li>Access by gender, university type and district</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Launch and growth</h2>
+      <ul class="small">
+        <li><b>Dec 2026:</b> working prototype; pilot with <span class="fill">[university / department]</span></li>
+        <li><b>Q1 2027:</b> 1 department and 10 firms; first attainment report</li>
+        <li><b>2027:</b> 5 departments (~3,000 students); diploma and vocational tracks</li>
+        <li><b>2028:</b> more fields beyond CSE through new task types; LMS integrations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns: 1.4fr 1fr; gap:5mm;">
+    <div class="fillbox">
+      <h2>Team</h2>
+      <table>
+        <tr><td><b><span class="fill">[Name]</span></b> · Team Leader</td><td><span class="fill">[University, dept, year]</span></td><td>Product, UX and pitch</td></tr>
+        <tr><td><b><span class="fill">[Name]</span></b></td><td><span class="fill">[University, dept, year]</span></td><td>Backend and integration</td></tr>
+        <tr><td><b><span class="fill">[Name]</span></b></td><td><span class="fill">[University, dept, year]</span></td><td>AI, skills graph, assessment</td></tr>
+        <tr><td><b><span class="fill">[Name]</span></b></td><td><span class="fill">[University, dept, year]</span></td><td>Validation, research, curriculum</td></tr>
+      </table>
+    </div>
+    <div class="card" style="background:var(--ink); color:#fff;">
+      <h2 style="color:#c9b8ff;">Our commitment</h2>
+      <p class="small" style="margin-bottom:2mm;">Every level shows its evidence. Unknown is never scored as zero. We don't predict employment. Students own their passport.</p>
+      <p style="font-size:15pt; font-weight:700; margin:0;">From claimed to proven.</p>
+    </div>
+  </div>
+  <p class="tiny muted" style="position:absolute; bottom:10mm; left:16mm; right:60mm;">Sources: BBS LFS 2024 via Asia News Network; BASIS and entry-level experience via The Daily Star (Campus, "The IT job market conundrum"); UNDP Bangladesh "Stepping up ICT growth engine"; BAETE criteria; AAEE 2023; UGC data via Bonik Barta; Dhaka Tribune on private-university enrolment. Phone screens are a static mockup with sample data. Rafi is an illustrative persona.</p>
+  <div class="num">7 / 7</div>
+</section>
+
+</body>
+</html>

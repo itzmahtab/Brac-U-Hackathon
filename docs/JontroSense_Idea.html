@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JontroSense: Aethermind 2026 Idea Brief</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #14212b;
+    --muted: #55636e;
+    --line: #d9e0e5;
+    --soft: #f3f6f8;
+    --brand: #0b6b5c;
+    --brand-2: #0e8a76;
+    --brand-soft: #e3f3ef;
+    --accent: #c77700;
+    --accent-soft: #fdf1df;
+    --risk: #b3261e;
+    --risk-soft: #fbe9e7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font-family: "Inter", "Liberation Sans", sans-serif; font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 15mm 13mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .folio { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2mm; }
+  .kicker { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 0 0 1.5mm; }
+  h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 22pt; line-height: 1.12; margin: 0 0 3mm; letter-spacing: -.01em; }
+  h2 { font-size: 12pt; margin: 5mm 0 2mm; }
+  h3 { font-size: 10pt; margin: 0 0 1.2mm; }
+  p { margin: 0 0 2.2mm; }
+  .lead { font-size: 11pt; color: var(--muted); line-height: 1.45; margin-bottom: 4mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 4.5mm; }
+  li { margin: 0 0 1mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.2pt; }
+  .tiny { font-size: 7.4pt; }
+  b, strong { font-weight: 650; }
+  .grid { display: grid; gap: 3.5mm; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr 1fr; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid var(--line); border-radius: 2.5mm; padding: 3.5mm 4mm; background: #fff; }
+  .card.soft { background: var(--soft); border-color: transparent; }
+  .card.brand { background: var(--brand-soft); border-color: transparent; }
+  .card.accent { background: var(--accent-soft); border-color: transparent; }
+  .card.risk { background: var(--risk-soft); border-color: transparent; }
+  .stat { font-family: "Inter Display", "Inter", sans-serif; font-size: 19pt; font-weight: 700; color: var(--brand); line-height: 1.05; margin-bottom: 1mm; }
+  .stat.accent { color: var(--accent); }
+  .tag { display: inline-block; font-size: 7.4pt; font-weight: 650; padding: .5mm 2mm; border-radius: 10mm; background: var(--brand-soft); color: var(--brand); margin: 0 1mm 1mm 0; }
+  .tag.accent { background: var(--accent-soft); color: var(--accent); }
+  .tag.risk { background: var(--risk-soft); color: var(--risk); }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 0 0 3mm; }
+  th { text-align: left; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 650; border-bottom: 1.5px solid var(--ink); padding: 1.6mm 2mm 1.4mm; }
+  td { border-bottom: 1px solid var(--line); padding: 1.6mm 2mm; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: 1.5px solid var(--ink); }
+  .yes { color: var(--brand); font-weight: 700; }
+  .no { color: #9aa5ad; }
+  .part { color: var(--accent); font-weight: 650; }
+  .note { font-size: 7.8pt; color: var(--muted); border-left: 2px solid var(--line); padding-left: 2.5mm; margin-top: 2mm; }
+  .callout { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 3mm 4mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0; }
+  .callout.accent { border-color: var(--accent); background: var(--accent-soft); }
+  .callout.risk { border-color: var(--risk); background: var(--risk-soft); }
+
+  /* Cover */
+  .cover { background: linear-gradient(160deg, #0b3f37 0%, #0b6b5c 55%, #0e8a76 100%); color: #fff; padding: 48mm 18mm 16mm; }
+  .cover .kicker { color: #9ee6d6; }
+  .cover h1 { font-size: 46pt; color: #fff; margin: 0 0 4mm; letter-spacing: -.02em; }
+  .cover .sub { font-size: 17pt; line-height: 1.3; color: #e6fffa; max-width: 150mm; margin-bottom: 10mm; font-weight: 500; }
+  .cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 8mm; max-width: 170mm; }
+  .cover .meta div { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: 2.5mm; padding: 3.5mm 4mm; }
+  .cover .meta small { display: block; font-size: 7.6pt; letter-spacing: .1em; text-transform: uppercase; color: #9ee6d6; margin-bottom: 1mm; font-weight: 700; }
+  .cover .meta span { font-size: 10.5pt; font-weight: 600; }
+  .cover .flow { display: flex; align-items: center; gap: 3mm; margin: 12mm 0 0; font-size: 10pt; font-weight: 600; }
+  .cover .flow span.box { background: #fff; color: #0b6b5c; padding: 2.5mm 4mm; border-radius: 2mm; }
+  .cover .flow span.arr { color: #9ee6d6; font-size: 14pt; }
+  .cover .foot { position: absolute; left: 18mm; right: 18mm; bottom: 14mm; font-size: 8pt; color: #b9efe3; display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.2); padding-top: 3mm; }
+
+  /* Diagram */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; margin: 2mm 0 3mm; }
+  .pipe .step { background: var(--soft); border-radius: 2mm; padding: 3mm; position: relative; }
+  .pipe .step .n { font-size: 7.4pt; font-weight: 700; color: var(--brand); letter-spacing: .08em; }
+  .pipe .step h3 { font-size: 9pt; margin: .8mm 0 1mm; }
+  .pipe .step p { font-size: 7.8pt; color: var(--muted); margin: 0; }
+  .arch { display: grid; grid-template-columns: 1fr; gap: 2mm; }
+  .layer { display: grid; grid-template-columns: 30mm 1fr; gap: 2mm; align-items: stretch; }
+  .layer .lbl { background: var(--ink); color: #fff; font-size: 8pt; font-weight: 700; border-radius: 2mm; padding: 2.5mm; display: flex; align-items: center; }
+  .layer .boxes { display: flex; gap: 2mm; }
+  .layer .boxes div { flex: 1; border: 1px solid var(--line); border-radius: 2mm; padding: 2mm 2.5mm; font-size: 8pt; background: #fff; }
+  .layer .boxes div b { display: block; font-size: 8.4pt; }
+  .layer .boxes div.hl { background: var(--brand-soft); border-color: transparent; }
+
+  .journey { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6mm; margin: 2mm 0 3mm; }
+  .journey div { border-top: 3px solid var(--brand); background: var(--soft); padding: 2.4mm; border-radius: 0 0 2mm 2mm; font-size: 7.9pt; }
+  .journey div b { display: block; font-size: 8.2pt; margin-bottom: .6mm; }
+  .journey div.buyer { border-color: var(--accent); }
+  .journey div.lender { border-color: #3b5bdb; }
+
+  .score { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .score div { background: var(--soft); border-radius: 2mm; padding: 2.5mm; font-size: 7.9pt; }
+  .score div b { display: block; font-size: 9pt; color: var(--brand); }
+
+  .canvas { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto auto auto; gap: 2mm; }
+  .canvas div { border: 1px solid var(--line); border-radius: 2mm; padding: 2.5mm; font-size: 7.9pt; }
+  .canvas div h3 { font-size: 8pt; text-transform: uppercase; letter-spacing: .05em; color: var(--brand); margin-bottom: 1mm; }
+  .canvas div ul { padding-left: 3.5mm; margin: 0; }
+  .canvas .tall { grid-row: span 2; }
+  .canvas .wide { grid-column: span 5; }
+  .canvas .half { grid-column: span 5; display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; border: none; padding: 0; }
+  .canvas .half > div { border: 1px solid var(--line); }
+
+  .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.5mm; margin-bottom: 3mm; }
+  .timeline div { background: var(--soft); border-radius: 2mm; padding: 2.2mm; font-size: 7.6pt; }
+  .timeline div b { display: block; font-size: 8.4pt; color: var(--brand); }
+  .timeline div.now { background: var(--accent-soft); }
+  .timeline div.now b { color: var(--accent); }
+
+  .bar { height: 3mm; border-radius: 2mm; background: var(--brand); }
+  .weights td.w { width: 16mm; font-weight: 700; color: var(--brand); }
+  .src li { font-size: 7.6pt; margin-bottom: .9mm; word-break: break-all; }
+  .src li span { word-break: normal; }
+  .two-col { columns: 2; column-gap: 6mm; }
+  .two-col .card { break-inside: avoid; margin-bottom: 3mm; }
+</style>
+</head>
+<body>
+<style>
+  .cover { background: linear-gradient(160deg, #16213a 0%, #1f3a6b 50%, #2b5aa8 100%); }
+  .cover .kicker { color: #a9c6ff; }
+  .cover .sub { color: #e8f0ff; }
+  .cover .meta small { color: #a9c6ff; }
+  .cover .flow span.box { color: #1f3a6b; }
+  .cover .flow span.arr { color: #a9c6ff; }
+  .cover .foot { color: #c4d6ff; }
+  .rig { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .rig div { background: var(--soft); border-radius: 2mm; padding: 2.5mm; font-size: 7.9pt; }
+  .rig div b { display: block; font-size: 8.6pt; margin-bottom: .5mm; }
+  .rig div i { display: block; font-style: normal; color: var(--accent); font-weight: 650; margin-top: 1mm; }
+</style>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <p class="kicker">Aethermind 2026 · Idea brief · Industry &amp; Enterprise Automation × Fintech</p>
+  <h1>JontroSense</h1>
+  <p class="sub">Hear a machine failing before it stops, and finance machines on how they actually run.</p>
+  <p style="font-size:11pt; color:#dbe7ff; max-width:160mm;">A Tk 3,000 clip-on sensor and an AI service that listen to the motors, pumps and mills inside Bangladesh's small factories. They catch faults days before a breakdown, link damage to the voltage swings of the 2026 power crisis, and give mechanics Bangla instructions to fix it. The same machine-health data lets lenders see that the machinery they financed exists, is running, and is earning.</p>
+  <div class="flow">
+    <span class="box">Vibration + sound + power</span><span class="arr">→</span>
+    <span class="box">Early fault alert</span><span class="arr">→</span>
+    <span class="box">Healthier loans</span>
+  </div>
+  <div class="meta">
+    <div><small>Category to register under</small><span>2.5 Industry &amp; Enterprise Automation (fintech revenue line)</span></div>
+    <div><small>Primary UN SDG target</small><span>Target 9.4: upgrade industries for resource-use efficiency (indicator 9.4.1)</span></div>
+    <div><small>Secondary SDG targets</small><span>8.2: productivity through technological upgrading · 9.3: credit for small industries</span></div>
+    <div><small>Who pays</small><span>Factories (per-machine subscription) and lenders (asset monitoring per financed machine)</span></div>
+  </div>
+  <div class="foot"><span>Prepared 27 November 2026 · second idea option alongside ChalanSetu</span><span>Working name: check availability before registering</span></div>
+</section>
+
+<!-- 2. AT A GLANCE -->
+<section class="page">
+  <p class="kicker">The idea on one page</p>
+  <h1>Small factories run machines until they break. In 2026, the grid is breaking them faster.</h1>
+  <p class="lead">Rice mills, plastic moulders, light-engineering workshops and knitting units depend on a handful of motors. Nobody watches those motors until one stops. A breakdown that needs an imported part can idle a line for weeks, and the lender that financed the machine finds out only when an instalment is missed.</p>
+
+  <div class="grid g3" style="margin-bottom:4mm">
+    <div class="card brand">
+      <h3>1 · Sense (Tk 3,000 kit)</h3>
+      <p class="small">An ESP32 board with a vibration sensor, a microphone and a clip-on current sensor that never touches the wiring. It records run-hours, load, vibration, sound and power events. Installation takes 10 minutes. There is also a no-hardware mode: a 20-second health scan with a phone.</p>
+    </div>
+    <div class="card brand">
+      <h3>2 · Diagnose (the AI)</h3>
+      <p class="small">Learns each machine's normal sound and vibration, flags drift, names the likely fault (imbalance, misalignment, bearing wear, looseness, belt slip), and links trips to voltage sags. A Bangla copilot then walks the mechanic through the fix.</p>
+    </div>
+    <div class="card brand">
+      <h3>3 · Finance (the second customer)</h3>
+      <p class="small">With the factory's consent, the lender sees a health score and a utilisation index for every machine it financed. That proves the asset is real and working, gives early warning of distress, and makes repayment plans based on run-hours possible.</p>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:4mm">
+    <div class="card soft"><div class="stat">~50,000</div><div class="small">light-engineering SMEs, ~300,000 workers, ~3% of GDP (industry association, Feb 2026)</div></div>
+    <div class="card soft"><div class="stat">72%</div><div class="small">of industrial electricity is used by electric motor systems (IEA 4E EMSA, 2023 data)</div></div>
+    <div class="card soft"><div class="stat accent">37.11%</div><div class="small">of NBFI loans were classified as bad at end-Sep 2025 (Bangladesh Bank data)</div></div>
+    <div class="card soft"><div class="stat accent">−70%</div><div class="small">breakdowns, on Deloitte's average estimate for predictive maintenance (results depend on the plant)</div></div>
+  </div>
+
+  <h2>Why this can win against the Aethermind rubric</h2>
+  <table class="weights">
+    <tr><th>Criterion</th><th class="num">Weight</th><th>How JontroSense scores</th></tr>
+    <tr><td>Demo Day · Working product</td><td class="num">35%</td><td>A physical rig on the table: a judge clips a weight onto a fan blade, and within seconds the dashboard flags an imbalance, explains it in Bangla and opens a work order.</td></tr>
+    <tr><td>Demo Day · Business model</td><td class="num">30%</td><td>Two paying customers for the same data. One lender partnership can bring hundreds of factories onto the platform at once.</td></tr>
+    <tr><td>Demo Day · AI integration</td><td class="num">15%</td><td>Signal processing, anomaly detection per machine, fault classification and power-event analysis, all measured on public benchmarks and the team's own rig. The LLM only explains results.</td></tr>
+    <tr><td>Round 1 · Problem &amp; fit</td><td class="num">30%</td><td>Timely and specific to Bangladesh: 2026 load shedding and voltage swings are already damaging machines in BSCIC industrial estates.</td></tr>
+  </table>
+  <div class="callout accent small"><b>Why it stands apart:</b> most AI hackathon entries are apps on a phone. JontroSense is hardware, AI and a finance model together, and it solves a problem judges can see and hear. Predictive maintenance is proven in large factories. Making it affordable for a 15-person workshop, and turning machine data into something a lender can use, is the new part.</div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>2</span></div>
+</section>
+
+<!-- 3. PROBLEM -->
+<section class="page">
+  <p class="kicker">Problem</p>
+  <h1>Machines fail without warning, and every failure costs the owner, the workers and the lender</h1>
+  <p class="lead">Meet Shahana. She runs a semi-automatic rice mill with 22 workers. Her husking and polishing motors run 14 hours a day during harvest. Last Aman season a bearing seized, the polisher burned out, and the mill stood idle for 9 days while a part was shipped in. She was still paying the lease instalment on that machine.</p>
+
+  <div class="grid g2">
+    <div>
+      <h2 style="margin-top:0">What breaks today</h2>
+      <ul>
+        <li><b>Run to failure.</b> Small factories fix machines only after they stop. Nobody has the time, tools or training to spot early signs such as rising vibration, a new sound or creeping current draw.</li>
+        <li><b>The grid makes it worse.</b> In 2026, load shedding and voltage swings are damaging machinery. In one BSCIC estate, a furniture maker reported about Tk 300,000 in voltage-related losses, and a polymer unit had to import a replacement machine part from China.</li>
+        <li><b>Expertise is scarce and slow.</b> When something sounds wrong, the owner calls a <i>mistri</i> and describes it over the phone. Diagnosis is guesswork and parts are often bought before the cause is known.</li>
+        <li><b>Monitoring is built for large plants.</b> Commercial condition-monitoring systems are priced and designed for large plants with maintenance engineers, not for a workshop with three motors.</li>
+        <li><b>Lenders stop seeing the asset after they disburse.</b> Banks and NBFIs (non-bank finance companies) finance machinery but don't know whether it is running, idle, broken or even still there until an instalment is missed. NBFI bad loans reached 37.11% in 2025.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin-top:0">The evidence</h2>
+      <table>
+        <tr><th>Signal</th><th>Data point</th></tr>
+        <tr><td>Machine-heavy SMEs</td><td>~50,000 light-engineering SMEs employing ~300,000 (2026); ~15,500 husking, ~650 semi-auto and ~300 auto rice mills (figures from a BRRI-linked paper)</td></tr>
+        <tr><td>Motors dominate energy use</td><td>Motor systems use 53% of global electricity and 72% of industrial electricity (IEA 4E EMSA, 2023)</td></tr>
+        <tr><td>Power crisis in 2026</td><td>Peak load shedding above 3,500 MW; gas supply at a 16-year low in Jul–Aug 2026 (ISAS); voltage swings damaging machinery and shortening its life (FE, Dhaka Tribune)</td></tr>
+        <tr><td>Lenders exposed</td><td>NBFI classified loans at 37.11% (end-Sep 2025); several leasing companies above 90%; five NBFIs approved for closure in 2026</td></tr>
+        <tr><td>SME finance mandate</td><td>Financial institutions must keep 25% of their portfolio in SME lending. IDLC's SME book is ~Tk 4,300 crore, LankaBangla's ~Tk 2,200 crore and IPDC's ~Tk 2,000 crore, much of it machinery leases</td></tr>
+        <tr><td>Proven upside</td><td>Predictive maintenance: about 70% fewer breakdowns and 25% lower maintenance cost on average (Deloitte). Other Deloitte work cites 5–10% overall cost savings, so quote it as a range</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout"><b>Root cause:</b> the warning signs of a breakdown are physical (vibration, sound, current) and arrive days or weeks early. Small factories have no affordable way to capture them, nobody to interpret them, and no reason to share them. JontroSense makes capture cheap, has the AI interpret the signals, and gives the factory a reason to share: better financing terms.</div>
+  <p class="note">Shahana is an illustrative persona; replace her with a real story from your interviews. Data points are from public reports listed on page 12. Re-check each against its primary source before 5 December.</p>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>3</span></div>
+</section>
+
+<!-- 4. SOLUTION -->
+<section class="page">
+  <p class="kicker">Solution</p>
+  <h1>One kit on the machine, one app for the mechanic, one dashboard for the lender</h1>
+  <p class="lead">The factory signs up to avoid breakdowns. The lender pays to see its financed assets. The same data serves both, and the factory controls what is shared.</p>
+
+  <h2 style="margin-top:0">What the kit does</h2>
+  <div class="rig">
+    <div><b>Vibration</b>MPU6050 or ADXL345 accelerometer mounted with a magnet on the motor housing; 1–3 kHz sampling<i>imbalance, looseness, bearing faults</i></div>
+    <div><b>Sound</b>INMP441 microphone; 16 kHz, the same rate as the public MIMII machine-sound data<i>abnormal noise, leaks, rubbing</i></div>
+    <div><b>Current</b>SCT-013 clamp that goes around a cable without cutting it<i>load, run-hours, overload, stalls</i></div>
+    <div><b>Voltage (optional)</b>Isolated sensor module fitted by a licensed electrician<i>sags, swells, outages</i></div>
+    <div><b>Edge brain</b>ESP32 computes FFT, RMS, kurtosis and run-state on the board; sends to the cloud over Wi-Fi or GSM and stores data while offline<i>small data, low cost</i></div>
+  </div>
+  <p class="small muted" style="margin-top:1.5mm">Indicative component cost ~Tk 2,500–3,000 per kit at local market prices (check while sourcing). Mains-voltage sensing is installed only by a qualified electrician. The hackathon demo uses a safe low-voltage rig.</p>
+
+  <h2>The core loop</h2>
+  <div class="journey">
+    <div><b>1 · Install</b>Clip the kit on and scan its QR code. The app asks the machine type, power rating and RPM.</div>
+    <div><b>2 · Learn normal</b>For 3 days it builds a baseline for this machine at each load level. No labelled data is needed.</div>
+    <div><b>3 · Watch</b>Health index and run-hours stream in. Voltage events are logged with their time.</div>
+    <div class="buyer"><b>4 · Alert</b>Drift is detected, the likely fault is named with a confidence level, and the urgency is ranked: "check within 3 days".</div>
+    <div class="buyer"><b>5 · Fix</b>A Bangla voice and text guide for the mechanic. The mechanic logs the fix by voice, which becomes a new label for the model.</div>
+    <div class="lender"><b>6 · Share</b>With consent, the lender's portfolio view shows each financed asset as active, healthy and earning.</div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card">
+      <span class="tag">Owner app · PWA</span>
+      <h3>For Shahana</h3>
+      <ul class="small">
+        <li>A grid of every machine: green, amber or red, with run-hours today</li>
+        <li>Alerts in plain Bangla: what, how urgent, what it will cost to ignore</li>
+        <li>Power-event log: "4 trips this week followed voltage below 180 V. Consider a stabiliser."</li>
+        <li>Monthly report of machine uptime, energy per tonne and repairs avoided</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag accent">Mechanic mode · WhatsApp or app</span>
+      <h3>For the <i>mistri</i></h3>
+      <ul class="small">
+        <li>Work orders with the reading that triggered them and a step-by-step checklist</li>
+        <li>Ask in Bangla: "the bearing is hot, what should I check?" The answer is grounded in a curated maintenance library</li>
+        <li>Records the fix by voice, which closes the work order and labels the event</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag" style="background:#e7ecff;color:#3b5bdb">Lender portal</span>
+      <h3>For NBFI and bank SME teams</h3>
+      <ul class="small">
+        <li>Proof of asset: the financed machine is installed and running</li>
+        <li>Utilisation trend for each lessee, with an early-warning flag when it drops</li>
+        <li>Option to design seasonal or run-hour-linked instalment plans</li>
+        <li>Portfolio view by sector, district and machine type</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>4</span></div>
+</section>
+
+<!-- 5. AI -->
+<section class="page">
+  <p class="kicker">AI integration · 15% of Demo Day marks</p>
+  <h1>Real signal AI from sensor to decision. The LLM only explains the result.</h1>
+  <p class="lead">Every number comes from signal processing and trained models running on the team's own pipeline. A language model only turns verified results into Bangla guidance, and it can't change a reading, a score or a financial figure.</p>
+
+  <div class="pipe">
+    <div class="step"><div class="n">STEP 1</div><h3>Edge features</h3><p>On the ESP32: FFT band energies, RMS, crest factor, kurtosis and spectral peaks at multiples of the shaft speed; run-state detection (off, idle, load) from current.</p></div>
+    <div class="step"><div class="n">STEP 2</div><h3>Per-machine anomaly model</h3><p>A small autoencoder on log-mel spectrograms, pretrained on MIMII fans and pumps and fine-tuned on each machine's 3-day baseline, plus an IsolationForest on vibration features. Thresholds are set per load level.</p></div>
+    <div class="step"><div class="n">STEP 3</div><h3>Fault classifier</h3><p>A gradient-boosted classifier on spectral signatures (1× RPM = imbalance, 2× = misalignment, bearing frequency bands), trained on public bearing data and the team's rig recordings.</p></div>
+    <div class="step"><div class="n">STEP 4</div><h3>Health and power-event analysis</h3><p>A health index with a trend and uncertainty band. Event analysis links trips and anomalies to the voltage sags and swells before them.</p></div>
+    <div class="step"><div class="n">STEP 5</div><h3>Bangla copilot</h3><p>Answers draw only on a curated maintenance library and cite the source page; the machine's current readings are passed in. It uses typed tools: read readings, open a work order, log a fix.</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:2mm">
+    <div class="card">
+      <h3>Honest outputs, by design</h3>
+      <ul class="small" style="margin:0">
+        <li>It never says a machine is "safe". It says "<b>no deviation from this machine's baseline</b>", or "<b>insufficient data</b>" during the learning period.</li>
+        <li>Every fault name carries a confidence level and the evidence behind it, for example "energy at 1× RPM is up 3.4 times since Monday".</li>
+        <li>The mechanic confirms or rejects each diagnosis. Rejections lower false alarms for that machine.</li>
+        <li>The financial index (utilisation) is plain arithmetic on run-hours, never a model's opinion.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Measured, not claimed: show these on Demo Day</h3>
+      <table style="margin:0">
+        <tr><th>Component</th><th>Metric</th><th>Test set</th></tr>
+        <tr><td>Anomaly model</td><td>AUC and pAUC</td><td>MIMII fan and pump, public test split</td></tr>
+        <tr><td>Fault classifier</td><td>Accuracy per fault</td><td>Rig recordings (<i>n</i> stated)</td></tr>
+        <tr><td>Detection delay</td><td>Seconds from fault to alert</td><td>Live rig, 20 repeated trials</td></tr>
+        <tr><td>False alarms</td><td>Per machine per day</td><td>24-hour healthy soak test</td></tr>
+        <tr><td>Field check</td><td>Expert agreement</td><td>Phone recordings from 10+ real machines (with consent)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout small"><b>A data flywheel competitors can't buy:</b> every confirmed fix becomes a labelled example of a fault in a Bangladeshi machine, under Bangladeshi power conditions. After a year, JontroSense holds the only dataset of how local rice mills, moulders and workshop motors actually fail.</div>
+  <div class="note">Rule 7.2: list MIMII (CC BY-SA 4.0), every public bearing dataset, every library and the LLM used in the README, and label rig and synthetic data as such.</div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>5</span></div>
+</section>
+
+<!-- 6. ARCHITECTURE -->
+<section class="page">
+  <p class="kicker">Technical feasibility</p>
+  <h1>Architecture a team of 2–4 can build in 10 days</h1>
+  <p class="lead">Commodity hardware, open data and a simple cloud setup. The custom work goes into the signal pipeline and the models.</p>
+
+  <div class="arch">
+    <div class="layer"><div class="lbl">Device</div><div class="boxes">
+      <div><b>ESP32 firmware</b>Arduino or ESP-IDF; reads the sensors, computes FFT and features, buffers data offline</div>
+      <div><b>Transport</b>MQTT over Wi-Fi; GSM module optional; sends feature vectors every 10 s and a raw clip on request</div>
+      <div><b>Phone scan mode</b>A web page records 20 s of audio for kit-free spot checks</div>
+    </div></div>
+    <div class="layer"><div class="lbl">Ingest &amp; API</div><div class="boxes">
+      <div><b>MQTT broker</b>Mosquitto, or a free-tier hosted broker</div>
+      <div><b>FastAPI (Python)</b>Machines, readings, alerts, work orders, consent and lender views</div>
+      <div><b>Worker</b>Scoring jobs, baseline retraining, report generation</div>
+    </div></div>
+    <div class="layer"><div class="lbl">AI services</div><div class="boxes">
+      <div class="hl"><b>Signal pipeline</b>NumPy, SciPy, librosa</div>
+      <div class="hl"><b>Anomaly</b>PyTorch autoencoder; scikit-learn IsolationForest</div>
+      <div class="hl"><b>Faults</b>LightGBM on spectral features; SHAP for evidence</div>
+      <div class="hl"><b>Events</b>Rule engine plus correlation of power events with anomalies</div>
+      <div class="hl"><b>Copilot</b>LLM with retrieval over the curated library; typed tools only</div>
+    </div></div>
+    <div class="layer"><div class="lbl">Data</div><div class="boxes">
+      <div><b>TimescaleDB / PostgreSQL</b>Time series of features, events and health index</div>
+      <div><b>Object storage</b>Raw audio and vibration clips for labelled events only</div>
+      <div><b>Consent ledger</b>What each lender may see, per machine, and when it expires</div>
+    </div></div>
+    <div class="layer"><div class="lbl">Apps</div><div class="boxes">
+      <div><b>Next.js PWA</b>Owner, mechanic and lender views; Bangla and English</div>
+      <div><b>WhatsApp / SMS</b>Alerts and mechanic work orders (sandbox)</div>
+      <div><b>Hosting</b>Vercel for the frontend; Render, Railway or Fly.io for the API</div>
+    </div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:4mm">
+    <div class="card">
+      <h3>The demo rig (build list)</h3>
+      <ul class="small" style="margin:0">
+        <li>A 12 V DC motor or a USB desk fan on a small base, with clip-on weights to cause imbalance</li>
+        <li>A loose mounting bolt to show looseness; a rubbing pad for an abnormal sound</li>
+        <li>An adjustable bench power supply to <b>safely simulate voltage sags</b> at low voltage</li>
+        <li>Two kits: one on the rig, one spare. A phone hotspot as backup connectivity</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Data strategy</h3>
+      <ul class="small" style="margin:0">
+        <li><b>Public:</b> MIMII and MIMII DG (fans, pumps, valves, bearings, gearboxes) for pretraining and benchmarks; public bearing-fault datasets for the classifier.</li>
+        <li><b>Own rig:</b> labelled recordings of each fault you can cause on the rig, collected only after 11 Dec.</li>
+        <li><b>Field:</b> phone recordings from 10+ real machines on interview visits, with consent, used as an "unseen machines" test.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>6</span></div>
+</section>
+
+<!-- 7. MARKET & COMPETITION -->
+<section class="page">
+  <p class="kicker">Market &amp; competition</p>
+  <h1>Enter through lenders, start with machine-heavy SMEs</h1>
+
+  <div class="grid g3" style="margin-bottom:3mm">
+    <div class="card brand"><span class="tag">TAM</span><div class="stat">~70,000+</div><p class="small" style="margin:0">Machine-heavy SMEs: ~50,000 light-engineering firms, ~16,500 rice mills (husking, semi-auto and auto), plus plastics, packaging, flour, feed and knitting units. At least 3–10 motors each.</p></div>
+    <div class="card brand"><span class="tag">SAM</span><div class="stat">Financed</div><p class="small" style="margin:0">Factories with lease- or loan-financed machinery in the Dhaka–Gazipur–Narayanganj belt and the northern rice-mill districts. <b>Size this in lender interviews</b>: number of active machinery leases per NBFI.</p></div>
+    <div class="card brand"><span class="tag">SOM, year 1</span><div class="stat">1,500</div><p class="small" style="margin:0">Machines in ~150 factories through one lender pilot plus direct sales in two clusters (assumption to test).</p></div>
+  </div>
+
+  <h2 style="margin-top:2mm">Go-to-market: one lender opens a whole portfolio</h2>
+  <p class="small">Selling to factories one by one is slow. A single NBFI or bank SME desk can offer the kit to every new machinery lessee, and to existing lessees as a monitoring condition, paid for inside the lease. Direct sales then follow in the same clusters through machinery dealers and <i>mistri</i> networks, who earn a referral fee and get the mechanic app free.</p>
+
+  <h2>Competitive landscape</h2>
+  <table>
+    <tr><th style="width:28%">Player</th><th>Affordable for SMEs</th><th>Bangla, mechanic-first</th><th>Power-event analysis</th><th>Lender data product</th></tr>
+    <tr><td><b>Global predictive-maintenance platforms</b><br><span class="tiny muted">e.g. Augury, SKF, Siemens; Tractian in Brazil targets mid-size plants</span></td><td class="no">Priced for large plants</td><td class="no">No</td><td class="part">Partial</td><td class="no">No</td></tr>
+    <tr><td><b>Handheld vibration meters and service contractors</b></td><td class="part">Occasional spot checks</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+    <tr><td><b>Voltage stabiliser and AVR vendors</b></td><td class="yes">Yes</td><td class="part">Sales network</td><td class="part">Protection only, no data</td><td class="no">No</td></tr>
+    <tr><td><b>GPS trackers in vehicle finance</b></td><td class="yes">Yes</td><td class="no">n/a</td><td class="no">No</td><td class="part">Location only, vehicles only</td></tr>
+    <tr style="background:var(--brand-soft)"><td><b>JontroSense</b></td><td class="yes">Tk 3,000 kit + monthly fee</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Health and utilisation, with consent</td></tr>
+  </table>
+
+  <div class="grid g2">
+    <div class="card soft small"><b>A precedent lenders already accept:</b> asset-linked monitoring is normal in vehicle finance (GPS trackers), and Bangladesh's solar-home-system programme showed instalments can be designed around how an asset is used. JontroSense applies the same logic to factory machines.</div>
+    <div class="card soft small"><b>The moat:</b> (1) fault data from local machines under local grid conditions, (2) mechanic networks using the app, (3) lender integrations and the consent ledger, which become harder to replace with every portfolio added.</div>
+  </div>
+  <p class="note">Competitor descriptions are general. Check each one before you name it in the deck, and describe it fairly.</p>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>7</span></div>
+</section>
+
+<!-- 8. BUSINESS MODEL -->
+<section class="page">
+  <p class="kicker">Business model · 20% of Round 1 and 30% of Demo Day marks</p>
+  <h1>Two customers pay for the same data stream</h1>
+
+  <div class="grid g3" style="margin-bottom:3mm">
+    <div class="card"><span class="tag">Revenue 1</span><h3>Factory subscription</h3><p class="small" style="margin:0"><b>Basic, Tk 400 per machine per month:</b> run-hours, alerts, power log.<br><b>Pro, Tk 700:</b> fault diagnosis, Bangla copilot, monthly reports. The kit costs Tk 3,000 up front, or Tk 150 a month to rent.</p></div>
+    <div class="card"><span class="tag">Revenue 2</span><h3>Lender monitoring</h3><p class="small" style="margin:0"><b>Tk 250 per financed machine per month</b> for proof of asset, the utilisation index and early-warning alerts. It can be bundled into the lease so the factory pays nothing extra up front.</p></div>
+    <div class="card"><span class="tag">Revenue 3 (year 2+)</span><h3>Insurance and parts</h3><p class="small" style="margin:0">Event logs as evidence for machinery-breakdown insurers; referral fees from verified spare-part and stabiliser suppliers when an alert leads to a purchase.</p></div>
+  </div>
+
+  <div class="grid g2">
+    <div>
+      <h2 style="margin-top:0">Unit economics of one machine, per month</h2>
+      <table>
+        <tr><th>Item (illustrative assumptions)</th><th class="num">Tk</th></tr>
+        <tr><td>Factory subscription (Basic)</td><td class="num">400</td></tr>
+        <tr><td>Lender monitoring fee</td><td class="num">250</td></tr>
+        <tr class="total"><td>Revenue per machine</td><td class="num">650</td></tr>
+        <tr><td>Kit depreciation (Tk 3,000 over 36 months)</td><td class="num">≈ 85</td></tr>
+        <tr><td>Connectivity, cloud and AI inference</td><td class="num">≈ 80</td></tr>
+        <tr><td>Field support and replacements</td><td class="num">≈ 60</td></tr>
+        <tr class="total"><td>Contribution per machine</td><td class="num">≈ 425 (65%)</td></tr>
+      </table>
+      <p class="small muted">Factory ROI test: if one avoided breakdown saves a mill several days of output and a burned motor, Tk 400 a month pays back many times over. <b>Get real breakdown costs from interviews</b> and put them here.</p>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Three-year sketch</h2>
+      <table>
+        <tr><th>Assumption</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr>
+        <tr><td>Machines live at year end</td><td class="num">1,500</td><td class="num">10,000</td><td class="num">40,000</td></tr>
+        <tr><td>Average machines live in the year</td><td class="num">800</td><td class="num">6,000</td><td class="num">25,000</td></tr>
+        <tr><td>Share with a lender fee</td><td class="num">60%</td><td class="num">50%</td><td class="num">45%</td></tr>
+        <tr class="total"><td>Recurring revenue (Tk crore)</td><td class="num">≈ 0.53</td><td class="num">≈ 3.8</td><td class="num">≈ 15.4</td></tr>
+      </table>
+      <p class="small muted">Recurring revenue = average machines × (Tk 400 + share × Tk 250) × 12. Kit sales are on top. Every input is an assumption to replace with interview findings.</p>
+      <h2>Why lenders pay</h2>
+      <ul class="small" style="margin:0">
+        <li><b>Asset verification:</b> confirms the financed machine exists and is running, without a site visit</li>
+        <li><b>Early warning:</b> falling utilisation is a hypothesis for a lead indicator of repayment stress, to be tested in the pilot</li>
+        <li><b>Mandate:</b> 25% of the portfolio must be SME lending, and better data makes that lending safer to grow</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout accent small"><b>Be honest in the pitch:</b> say "we will test whether utilisation predicts arrears in the pilot", not "it predicts defaults". Judges reward a clear hypothesis and a plan to test it.</div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>8</span></div>
+</section>
+
+<!-- 9. VALIDATION & SDG -->
+<section class="page">
+  <p class="kicker">Market validation &amp; SDG impact</p>
+  <h1>Visit factories, record machines and talk to lenders before 5 December</h1>
+  <p class="lead">Market research is 25% of Round 1. Factory visits give you interview answers, photos and real machine recordings for testing, all at once. Recordings are data, not code, but confirm with the organisers that collecting them before 11 Dec is fine.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Who to interview (target: 25+ conversations)</h3>
+      <ul class="small">
+        <li><b>12 factory owners or managers:</b> rice mills, plastic moulders, light engineering, knitting or dyeing subcontractors</li>
+        <li><b>5 mechanics (<i>mistri</i>):</b> how do they diagnose faults today? Would they use a guided app?</li>
+        <li><b>4 lender officers:</b> NBFI and bank SME lease teams. What would asset monitoring be worth to them?</li>
+        <li><b>2 machinery or stabiliser dealers:</b> a possible distribution channel</li>
+      </ul>
+      <h3 style="margin-top:2mm">Questions for owners</h3>
+      <ol class="small" style="padding-left:4.5mm; margin:0">
+        <li>Which machines would stop your whole line if they failed?</li>
+        <li>When did one last break? How many days were lost, and what did it cost in total?</li>
+        <li>Have voltage swings or load shedding damaged a machine in 2026?</li>
+        <li>How do you do maintenance today: on a schedule or when something breaks?</li>
+        <li>Is any machine on a lease or loan? Would you share run-hours with the lender for better terms?</li>
+        <li>Would you pay Tk 400 a month per machine to get a warning before a breakdown?</li>
+        <li>Can we record 20 seconds of sound from a few machines for testing?</li>
+      </ol>
+    </div>
+    <div>
+      <div class="card brand" style="margin-bottom:3mm">
+        <h3>SDG mapping</h3>
+        <p class="small"><b>Target 9.4:</b> upgrade infrastructure and retrofit industries to make them sustainable, with increased resource-use efficiency and greater adoption of clean technologies. <b>Indicator 9.4.1:</b> CO<sub>2</sub> emissions per unit of value added. Faulty motors waste energy, and idle time wastes output.</p>
+        <p class="small" style="margin:0"><b>Target 8.2:</b> higher productivity through technological upgrading. <b>Target 9.3:</b> access to credit for small industries, because lower risk for lenders means more machinery finance.</p>
+      </div>
+      <div class="card">
+        <h3>Impact metrics the product records itself</h3>
+        <table style="margin:0">
+          <tr><th>KPI</th><th>Ties to</th></tr>
+          <tr><td>Unplanned downtime hours avoided per machine</td><td>8.2</td></tr>
+          <tr><td>kWh per unit of output before and after fixes (e.g. per tonne of rice)</td><td>9.4.1</td></tr>
+          <tr><td>Breakdowns linked to voltage events, and the share prevented after a stabiliser was fitted</td><td>9.4</td></tr>
+          <tr><td>SMEs gaining or renewing machinery finance with monitoring</td><td>9.3.2</td></tr>
+          <tr><td>Mechanics trained through guided repairs</td><td>8.2, 4.4</td></tr>
+          <tr><td>Injuries or near-misses from machine failures (owner-reported)</td><td>8.8</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <table style="margin-top:3mm">
+    <tr><th>Key risk</th><th>Mitigation</th></tr>
+    <tr><td>Electrical safety</td><td>Clip-on current sensing only; voltage modules fitted by licensed electricians; the demo runs at low voltage</td></tr>
+    <tr><td>False alarms erode trust</td><td>A baseline per machine, a "learning" state, mechanic feedback, and the false-alarm rate published on the dashboard</td></tr>
+    <tr><td>Lenders treat the data as surveillance</td><td>A consent ledger controlled by the factory; lenders see only indices, not raw signals; consent can be withdrawn</td></tr>
+  </table>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>9</span></div>
+</section>
+
+<!-- 10. LEAN CANVAS + ROUND 1 KIT -->
+<section class="page">
+  <p class="kicker">Round 1 kit · due 5 December 2026</p>
+  <h1>Lean Canvas, deck outline and video plan</h1>
+
+  <div class="canvas" style="margin-bottom:3mm">
+    <div class="tall"><h3>Problem</h3><ul><li>Machines run until they fail; days lost waiting for imported parts</li><li>Voltage swings in 2026 damaging motors</li><li>Lenders can't see financed assets</li></ul><h3 style="margin-top:2mm">Alternatives today</h3><ul><li>Phone calls to a mistri; spot checks</li><li>Large-plant monitoring systems</li></ul></div>
+    <div><h3>Solution</h3><ul><li>Tk 3,000 sensor kit</li><li>Per-machine AI diagnosis and Bangla repair guide</li><li>Lender health and utilisation view</li></ul></div>
+    <div class="tall"><h3>Unique value proposition</h3><p><b>"Hear the breakdown coming."</b> Days of warning before a machine fails, in Bangla, for less than a day's wages a month, and better finance because of it.</p></div>
+    <div><h3>Unfair advantage</h3><ul><li>Dataset of local machine faults</li><li>Mechanic network</li><li>Lender integrations and consent ledger</li></ul></div>
+    <div class="tall"><h3>Customer segments</h3><ul><li><b>Early adopters:</b> rice mills, plastic moulders, light-engineering workshops with leased machinery</li><li>NBFI and bank SME lease desks</li><li>Later: insurers, machinery dealers</li></ul></div>
+    <div><h3>Key metrics</h3><ul><li>Machines live, alerts confirmed by mechanics</li><li>Downtime avoided, false alarms per day</li><li>Lender-linked machines</li></ul></div>
+    <div><h3>Channels</h3><ul><li>Lender lease bundles</li><li>Machinery and stabiliser dealers</li><li>Mistri referral network</li></ul></div>
+    <div class="half">
+      <div><h3>Cost structure</h3><ul><li>Kits and assembly, field installation</li><li>Cloud, connectivity, AI inference</li><li>Support, model upkeep, compliance</li></ul></div>
+      <div><h3>Revenue streams</h3><ul><li>Tk 400–700 per machine per month</li><li>Tk 250 per financed machine per month from lenders</li><li>Insurance and parts referrals (year 2+)</li></ul></div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>7-page pitch deck (Google Drive PDF, "anyone with the link")</h3>
+      <ol class="small" style="padding-left:4.5mm; margin:0">
+        <li><b>Problem:</b> a real breakdown story from your visits; the 2026 power-crisis evidence</li>
+        <li><b>Solution:</b> kit, loop and the three users</li>
+        <li><b>How it works:</b> five AI steps, architecture, benchmark plan</li>
+        <li><b>Market:</b> TAM, SAM and SOM, the lender-led go-to-market, <b>your interview results</b></li>
+        <li><b>Competition</b> and the moat</li>
+        <li><b>Business model:</b> two customers, unit economics, 3-year sketch</li>
+        <li><b>SDG 9.4, 8.2 and 9.3</b>, roadmap, team</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>3-minute YouTube video (time plan from rulebook 3.3)</h3>
+      <table style="margin:0">
+        <tr><td style="width:22mm"><b>0:00–0:30</b></td><td>Team; footage from a factory visit; "this motor failed last season and the mill lost 9 days"</td></tr>
+        <tr><td><b>0:30–2:25</b></td><td>Mockup walkthrough: install → baseline → alert → Bangla repair guide → lender view; architecture and the AI steps; MIMII as the benchmark</td></tr>
+        <tr><td><b>2:25–2:45</b></td><td>SDG 9.4.1: energy per unit of output; 8.2 productivity; 9.3 credit</td></tr>
+        <tr><td><b>2:45–3:00</b></td><td>Pilot with one lender's lessees in one cluster, then scale through dealers</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-top:3mm">
+    <h3>Static frontend mockup (deploy to Vercel or GitHub Pages; frontend only, hard-coded data)</h3>
+    <p class="small" style="margin:0"><b>Six screens:</b> (1) factory machine grid, (2) machine detail with a static spectrum chart and health trend, (3) alert with Bangla explanation and confidence, (4) mechanic work order on mobile, (5) power-event timeline, (6) lender portfolio with utilisation flags. Use photos or diagrams of the planned kit. <b>No firmware, backend, database or AI code before 11 Dec, 12:00 PM</b>. Ask the organisers whether firmware counts as banned code, and assume it does until they reply.</p>
+  </div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>10</span></div>
+</section>
+
+<!-- 11. BUILD PLAN -->
+<section class="page">
+  <p class="kicker">Rulebook-compliant build plan</p>
+  <h1>Timeline, 10-day sprint and Demo Day script</h1>
+
+  <div class="timeline">
+    <div class="now"><b>Now – 4 Dec</b>Register the team (free). Create a new public repo (on or after 25 Nov) with the static mockup and docs only. Order the hardware now.</div>
+    <div class="now"><b>By 5 Dec</b>Submit deck, video, repo and mockup links. All four must be public.</div>
+    <div><b>9 Dec</b>Top 50 announced. Team members are locked from this point.</div>
+    <div><b>9–11 Dec, before 11:59 AM</b>Pay the fee and submit the TrxID. Only the first 40 to confirm get a slot.</div>
+    <div><b>11 Dec, 12:00 PM</b>Firmware, backend, database and AI code may now be written.</div>
+    <div><b>20 Dec, 11:59 PM</b>Build ends. You need commits on 8 of the 10 days.</div>
+    <div><b>21 Dec</b>Rig setup 10:00–12:30. Code freeze 2:00 PM. Judging in 20-minute slots.</div>
+  </div>
+
+  <div class="grid g2">
+    <div>
+      <h2 style="margin-top:0">10-day sprint (commit every day, from each coder's own account)</h2>
+      <table>
+        <tr><th style="width:15mm">Day</th><th>Goal</th></tr>
+        <tr><td>1 · 11 Dec</td><td>Firmware reads the sensors; MQTT to the cloud; API scaffold and database schema</td></tr>
+        <tr><td>2 · 12 Dec</td><td>On-board FFT and features; run-state detection; data stored as a time series</td></tr>
+        <tr><td>3 · 13 Dec</td><td>MIMII pipeline; train and evaluate the autoencoder; publish the benchmark numbers</td></tr>
+        <tr><td>4 · 14 Dec</td><td>Record rig faults; train the fault classifier; SHAP evidence</td></tr>
+        <tr><td>5 · 15 Dec</td><td>Per-machine baseline and thresholds; live scoring; owner dashboard wired up</td></tr>
+        <tr><td>6 · 16 Dec</td><td>Power-event logging (bench supply sags); linking events to anomalies</td></tr>
+        <tr><td>7 · 17 Dec</td><td>Bangla copilot with retrieval over the maintenance library; work orders; WhatsApp alerts</td></tr>
+        <tr><td>8 · 18 Dec</td><td>Lender portal, consent ledger, utilisation index</td></tr>
+        <tr><td>9 · 19 Dec</td><td>24-hour soak test for false alarms; field-recording test; metrics page</td></tr>
+        <tr><td>10 · 20 Dec</td><td>Bug bash, README (AI and dataset disclosure), MIT licence, deploy, two full rehearsals</td></tr>
+      </table>
+      <h2>Roles for 2–4 members</h2>
+      <p class="small" style="margin:0"><b>Hardware and firmware:</b> kit, rig, MQTT. <b>AI lead:</b> signal pipeline, models, metrics. <b>App lead:</b> API, dashboards, copilot. <b>Business lead:</b> factory visits, lender talks, deck, pitch. In a team of 2, merge hardware with AI and app with business. Everyone must take part in the build (rule 7.3).</p>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Demo Day: the 8-minute live demo</h2>
+      <table>
+        <tr><td style="width:13mm"><b>0:00</b></td><td>Play a 10-second recording from a factory visit: "this mill lost 9 days".</td></tr>
+        <tr><td><b>0:45</b></td><td>The rig runs green: "no deviation from baseline", with run-hours counting.</td></tr>
+        <tr><td><b>1:30</b></td><td><b>A judge clips a weight onto the blade.</b> In seconds the screen shows "imbalance, 87% confidence, energy at 1× RPM up 3.1 times", and the judge's phone gets a Bangla work order.</td></tr>
+        <tr><td><b>3:00</b></td><td>Ask the copilot by voice: "ki check korbo?" ("what should I check?"). It answers with steps and a cited source; the fix is logged.</td></tr>
+        <tr><td><b>4:30</b></td><td>Lower the bench supply to simulate a sag. The power event is logged and linked to the motor stall.</td></tr>
+        <tr><td><b>5:30</b></td><td>Lender view: this machine's utilisation and health; one lessee flagged for a utilisation drop.</td></tr>
+        <tr><td><b>6:45</b></td><td>Metrics page: MIMII AUC, rig accuracy, false alarms per day.</td></tr>
+        <tr><td><b>7:30</b></td><td>Close: "Shahana now hears the breakdown coming."</td></tr>
+      </table>
+      <div class="callout risk small"><b>Backup:</b> spare kit, screen recording, hotspot. Test the rig in a noisy room.</div>
+      <h2>Compliance checklist</h2>
+      <ul class="small" style="margin:0">
+        <li>☐ Repo created on or after 25 Nov; MIT or Apache 2.0 licence</li>
+        <li>☐ No firmware, backend, database or AI code before 11 Dec 12:00 PM</li>
+        <li>☐ Commits on 8 of the 10 days, each coder from their own account</li>
+        <li>☐ README lists the datasets (MIMII CC BY-SA 4.0), libraries, LLM and hardware</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>11</span></div>
+</section>
+
+<!-- 12. Q&A + SOURCES -->
+<section class="page">
+  <p class="kicker">Judge Q&amp;A and sources</p>
+  <h1>Questions the judges will ask, and the honest answers</h1>
+
+  <div class="grid g2" style="margin-bottom:2mm">
+    <div class="card small"><b>"Isn't predictive maintenance an old idea?"</b><br>Yes, for large plants with engineers and big budgets. What's new is a Tk 3,000 kit, a model that learns each machine without labels, Bangla guidance for mechanics, and a lender paying part of the cost.</div>
+    <div class="card small"><b>"Will a small factory really pay Tk 400 a month?"</b><br>Our interviews will answer that; quote the real numbers. The design also lets a lender pay for it inside the lease, so the factory doesn't feel the cost up front.</div>
+    <div class="card small"><b>"How can it be accurate with so little data?"</b><br>Anomaly detection compares each machine with its own normal behaviour, so it needs no fault labels. Fault names come from known physics (shaft-speed multiples) plus public datasets. We report AUC on MIMII and accuracy on the rig.</div>
+    <div class="card small"><b>"Isn't this lender surveillance?"</b><br>The factory controls a consent ledger, lenders see only indices, and consent can be withdrawn. The factory benefits in return: verified usage can support better lease terms.</div>
+    <div class="card small"><b>"Does falling utilisation really predict default?"</b><br>We don't claim it does yet. It's a hypothesis that the lender pilot will test. Proof that the asset exists has value on its own from the first day.</div>
+    <div class="card small"><b>"Is it safe to install?"</b><br>Current sensing uses a clamp that goes around the cable without cutting it. Voltage modules are fitted only by licensed electricians. The demo runs at low voltage.</div>
+  </div>
+
+  <h2 style="margin-top:2mm">Sources (check each against the primary document before you cite it)</h2>
+  <ul class="src" style="padding-left:4mm">
+    <li><span>Light engineering: ~50,000 SMEs, ~300,000 workers, ~3% of GDP (Feb 2026):</span> https://thefinancialexpress.com.bd/trade/three-day-light-engineering-expo-begins-in-dhaka-on-monday · https://www.thedailystar.net/business/economy/news/light-engineering-fails-emerge-export-frontier-4096946</li>
+    <li><span>Motor systems: 53% of global and 72% of industrial electricity (IEA 4E EMSA):</span> https://www.iea-4e.org/wp-content/uploads/2025/12/4E-Policy-Brief-EMSA-9-20251218.pdf</li>
+    <li><span>NBFI classified loans at 37.11%:</span> https://www.thedailystar.net/news/bad-loans-non-banks-hit-37-4084506 · <span>NBFI closures in 2026:</span> https://www.daily-sun.com/index.php/business/874419/bangladesh-bank-approves-closure-of-five-nbfis</li>
+    <li><span>NBFI SME portfolios and 25% SME requirement:</span> https://www.tbsnews.net/supplement/nbfis-financing-smes-thrives-674282 · <span>LankaBangla lease products:</span> https://www.lankabangla.com/corporate_finance/lease-finance/</li>
+    <li><span>Deloitte predictive maintenance estimates:</span> https://www.deloitte.com/content/dam/assets-zone2/de/de/docs/about/2024/Deloitte_Predictive-Maintenance_PositionPaper.pdf · https://www2.deloitte.com/us/en/pages/operations/articles/predictive-maintenance-and-the-smart-factory.html</li>
+    <li><span>2026 load shedding and machinery damage:</span> https://www.dhakatribune.com/bangladesh/nation/417462/load-shedding-halves-production-at-gopalganj-bscic · https://thefinancialexpress.com.bd/stock/power-outages-bite-into-smes-deepening-economic-strain · https://www.isas.nus.edu.sg/wp-content/uploads/2026/09/ISAS-Brief-1419.pdf</li>
+    <li><span>Rice mill counts:</span> https://universepg.com/journal-details/ajpab/a-comprehensive-overview-of-automatic-rice-milling-with-modern-machinery-in-bangladesh</li>
+    <li><span>MIMII dataset (CC BY-SA 4.0):</span> https://zenodo.org/records/3384388 · https://arxiv.org/pdf/1909.09347 · <span>MIMII DG:</span> https://zenodo.org/records/6529888</li>
+    <li><span>Solar home system financing precedent:</span> https://www.worldbank.org/en/news/feature/2021/04/08/a-game-changer-in-bangladesh-growth-story-solar-home-systems</li>
+    <li><span>SDG 9.4 and indicator 9.4.1 (UN metadata):</span> https://unstats.un.org/sdgs/metadata/?Text=&amp;Goal=9&amp;Target=9.4</li>
+  </ul>
+  <div class="folio"><span>JontroSense · Aethermind 2026 idea brief</span><span>12</span></div>
+</section>
+
+</body>
+</html>

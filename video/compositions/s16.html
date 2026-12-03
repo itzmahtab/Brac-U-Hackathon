@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .track { position:absolute; left:160px; right:160px; top:430px; height:8px; background:#e2e8ee; border-radius:4px; }
+    .track i { display:block; height:100%; width:100%; background:#0d9488; border-radius:4px; transform-origin:left; }
+    .stop { position:absolute; top:300px; width:400px; }
+    .sd { font-size:46px; font-weight:900; letter-spacing:-0.02em; height:100px; }
+    .sdot { width:44px; height:44px; border-radius:50%; background:#fff; border:8px solid #0d9488; margin:-2px 0 30px; }
+    .st { font-size:32px; line-height:1.3; color:#33495a; padding-right:20px; }
+    .prices { position:absolute; left:130px; right:130px; top:760px; display:flex; gap:30px; }
+    .pc { flex:1; padding:28px 34px; display:flex; flex-direction:column; gap:6px; }
+    .pc span { font-size:28px; color:#5b7083; font-weight:700; text-transform:uppercase; letter-spacing:.06em; } .pc b { font-size:40px; font-weight:900; letter-spacing:-0.01em; }
+
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080">
+    <div id="s16-ground" class="ground-light"></div>
+
+    <div id="s16-t" class="title" style="top:100px"><span class="w">Launch</span> <span class="w">and</span> <span class="w acc">{</span> <span class="w acc">growth</span> <span class="w acc">}</span></div>
+    <div class="track"><i id="s16-line"></i></div>
+    <div id="s16-s0" class="stop" style="left:140px"><div class="sd">Dec 2026</div><div class="sdot"></div><div class="st">Working prototype, first pilot department</div></div>
+    <div id="s16-s1" class="stop" style="left:570px"><div class="sd">Q1 2027</div><div class="sdot"></div><div class="st">1 department, 10 firms, first attainment report</div></div>
+    <div id="s16-s2" class="stop" style="left:1000px"><div class="sd">2027</div><div class="sdot"></div><div class="st">5 departments, about 3,000 students</div></div>
+    <div id="s16-s3" class="stop" style="left:1430px"><div class="sd">2028</div><div class="sdot"></div><div class="st">Beyond CSE, LMS integrations</div></div><div id="s16-pr" class="prices" data-hold><div id="s16-p0" class="card pc"><span>Students</span><b>Free</b></div><div id="s16-p1" class="card pc"><span>Departments</span><b>Tk 400 / student / year</b></div><div id="s16-p2" class="card pc"><span>Employers</span><b>Tk 5,000 / month</b></div></div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s16-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    wIn(S("t .w"), 0.15);
+    tl.fromTo(S("line"), { scaleX: 0 }, { scaleX: 1, duration: 2.4, ease: "power2.inOut" }, 0.6);
+    [0,1,2,3].forEach(i => tl.fromTo(S("s"+i), { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.8 + i * 0.6));
+    [0,1,2].forEach(i => cardIn(S("p"+i), 4.6 + i * 0.3));
+    tl.to([S("s0"), S("s1"), S("s2"), S("s3"), S("pr")], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, 9.7);
+    wOut(S("t .w"), 9.7);
+    tl.to(".track", { opacity: 0, duration: 0.25 }, 9.7);
+
+    tl.set({}, {}, 10);
+    window.__timelines["s16"] = tl;
+  </script>
+</template>

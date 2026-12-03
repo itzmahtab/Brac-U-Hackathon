@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .rung { position:absolute; width:1340px; height:132px; display:flex; align-items:center; gap:36px; padding:0 40px; }
+    .rung .pill { width:250px; justify-content:center; }
+    .rd { font-size:34px; flex:1; }
+    .rw { font-family:'JetBrains Mono', monospace; font-size:46px; color:#5b7083; }
+    #s06-r3 { border:3px solid #16a34a; }
+
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-ground" class="ground-light"></div>
+
+    <div id="s06-t" class="title" style="top:110px"><span class="w">Every</span> <span class="w">skill</span> <span class="w">climbs</span> <span class="w">an</span> <span class="w acc">{</span> <span class="w acc">evidence</span> <span class="w acc">ladder</span> <span class="w acc">}</span></div>
+    <div id="s06-t2" class="title" data-hold style="top:110px"><span class="w">Unknown</span> <span class="w">is</span> <span class="w">never</span> <span class="w">scored</span> <span class="w">as</span> <span class="w">zero.</span></div>
+    <div id="s06-r0" class="card rung" style="left:170px;top:790px">
+      <span class="pill claimed">CLAIMED</span><span class="rd">Listed on the CV or self-reported</span><span class="rw">0.2</span>
+    </div>
+    <div id="s06-r1" class="card rung" style="left:290px;top:630px">
+      <span class="pill exposed">EXPOSED</span><span class="rd">Taught in a completed course, with grade</span><span class="rw">0.4</span>
+    </div>
+    <div id="s06-r2" class="card rung" style="left:410px;top:470px">
+      <span class="pill evidenced">EVIDENCED</span><span class="rd">Found in the student's own code, file and lines cited</span><span class="rw">0.7</span>
+    </div>
+    <div id="s06-r3" class="card rung" style="left:530px;top:310px">
+      <span class="pill proven">PROVEN</span><span class="rd">Passed an auto-graded task and the explain check</span><span class="rw">1.0</span>
+    </div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s06-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    wIn(S("t .w"), 0.2);
+    [0,1,2,3].forEach(i => tl.fromTo(S("r"+i), { opacity: 0, x: -50, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.4 + i * 1.7));
+    wOut(S("t .w"), 8.6);
+    wIn(S("t2 .w"), 8.9);
+    wOut(S("t2 .w"), 12.7);
+    tl.to([S("r0"), S("r1"), S("r2"), S("r3")], { opacity: 0, filter: "blur(8px)", duration: 0.22, stagger: 0.04, ease: "power3.in" }, 12.65);
+
+    tl.set({}, {}, 13);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

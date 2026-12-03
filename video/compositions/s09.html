@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .meter { position:absolute; left:130px; width:1660px; }
+    .ml { display:flex; justify-content:space-between; align-items:flex-end; font-size:38px; font-weight:700; margin-bottom:16px; }
+    .ml em { font-style:normal; font-weight:400; color:#5b7083; font-size:30px; margin-left:12px; }
+    .ml b { font-size:60px; font-weight:900; letter-spacing:-0.02em; }
+    .bar2 { height:26px; background:#e2e8ee; border-radius:13px; overflow:hidden; }
+    .bar2 i { display:block; height:100%; width:100%; background:#0d9488; transform-origin:left; border-radius:13px; }
+    .grow { position:absolute; left:130px; width:1660px; height:100px; display:flex; align-items:center; gap:30px; border-bottom:2px solid #e2e8ee; }
+    .gn { width:58px; height:58px; border-radius:50%; background:#eef2f6; font-size:30px; font-weight:900; display:flex; align-items:center; justify-content:center; flex:none; }
+    .gt { flex:1; display:flex; align-items:baseline; gap:24px; } .gt b { font-size:38px; } .gt span { font-size:30px; color:#5b7083; }
+
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div id="s09-ground" class="ground-light"></div>
+
+    <div id="s09-t" class="title left" style="top:80px"><span class="w">Step</span> <span class="w">3</span> <span class="w">·</span> <span class="w acc">{</span> <span class="w acc">Role</span> <span class="w acc">gap</span> <span class="w acc">}</span></div>
+    <div id="s09-t2" class="sub left" style="top:180px"><span class="w">Junior</span> <span class="w">Backend</span> <span class="w">Developer</span> <span class="w">·</span> <span class="w">from</span> <span class="w">85</span> <span class="w">sample</span> <span class="w">job</span> <span class="w">posts</span></div>
+    <div id="s09-m0" class="meter" style="top:280px"><div class="ml"><span>Readiness <em>skills with evidence</em></span><b id="s09-v0">0%</b></div><div class="bar2"><i id="s09-b0"></i></div></div>
+    <div id="s09-m1" class="meter" style="top:410px"><div class="ml"><span>Coverage <em>share of the role with evidence</em></span><b id="s09-v1">0%</b></div><div class="bar2"><i id="s09-b1" style="background:#2563eb"></i></div></div>
+    <div id="s09-g0" class="grow" style="top:575px"><span class="gn">1</span><div class="gt"><b>SQL joins</b><span>Claimed only. A 15-minute task can prove it.</span></div><span class="pill assess">ASSESS NEXT</span></div>
+    <div id="s09-g1" class="grow" style="top:690px"><span class="gn">2</span><div class="gt"><b>REST API design</b><span>Build one CRUD service.</span></div><span class="pill gap">GAP 2 → 3</span></div>
+    <div id="s09-g2" class="grow" style="top:805px"><span class="gn">3</span><div class="gt"><b>Unit testing</b><span>No evidence either way yet.</span></div><span class="pill unknown">UNKNOWN</span></div>
+    <div id="s09-plan" class="sub left" data-hold style="top:930px"><span class="w">Plan</span> <span class="w">sized</span> <span class="w">to</span> <span class="w">8</span> <span class="w">hrs</span> <span class="w">a</span> <span class="w">week,</span> <span class="w">prerequisites</span> <span class="w">first</span></div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s09-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    wIn(S("t .w"), 0.15); wIn(S("t2 .w"), 0.5, 0.04);
+    cardIn(S("m0"), 0.8, 20); cardIn(S("m1"), 1.0, 20);
+    tl.fromTo(S("b0"), { scaleX: 0 }, { scaleX: 0.58, duration: 1.4, ease: "power2.out" }, 1.4); count(S("v0"), 0, 58, 1.4, 1.4, "%");
+    tl.fromTo(S("b1"), { scaleX: 0 }, { scaleX: 0.46, duration: 1.4, ease: "power2.out" }, 1.7); count(S("v1"), 0, 46, 1.7, 1.4, "%");
+    [0,1,2].forEach(i => tl.fromTo(S("g"+i), { opacity: 0, x: -40, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 3.6 + i * 0.5));
+    tl.fromTo(S("g0"), { backgroundColor: "rgba(254,243,199,0)" }, { backgroundColor: "rgba(254,243,199,1)", duration: 0.4 }, 6.0);
+    wIn(S("plan .w"), 7.0);
+    tl.to([S("m0"), S("m1"), S("g0"), S("g1"), S("g2")], { opacity: 0, filter: "blur(8px)", duration: 0.25, stagger: 0.03, ease: "power3.in" }, 11.65);
+    wOut([S("t .w"), S("t2 .w"), S("plan .w")], 11.7);
+
+    tl.set({}, {}, 12);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

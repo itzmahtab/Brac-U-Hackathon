@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: Inter, sans-serif; color: #0f2a3d; }
+
+    .hero { position:absolute; left:0; right:0; text-align:center; font-size:260px; font-weight:900; letter-spacing:-0.04em; line-height:1; }
+    .hero .c { display:inline-block; }
+
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-ground" class="ground-light"></div>
+
+    <div id="s02-n0" class="hero" style="top:250px"><span class="c">1</span><span class="c">3</span><span class="c">.</span><span class="c">5</span><span class="c">%</span></div>
+    <div id="s02-c0" class="sub big" style="top:610px"><span class="w">of</span> <span class="w">tertiary-educated</span> <span class="w">people</span> <span class="w">in</span> <span class="w">Bangladesh</span> <span class="w">are</span> <span class="w">unemployed</span></div>
+    <div id="s02-s0" class="src" style="top:700px"><span class="w">BBS</span> <span class="w">Labour</span> <span class="w">Force</span> <span class="w">Survey,</span> <span class="w">2024</span></div>
+    <div id="s02-n1" class="hero" style="top:250px"><span class="c">~</span><span class="c">4</span><span class="c">0</span><span class="c">%</span></div>
+    <div id="s02-c1" class="sub big" style="top:610px"><span class="w">of</span> <span class="w">IT-sector</span> <span class="w">positions</span> <span class="w">stay</span> <span class="w">vacant</span></div>
+    <div id="s02-s1" class="src" style="top:700px"><span class="w">BASIS,</span> <span class="w">reported</span> <span class="w">by</span> <span class="w">The</span> <span class="w">Daily</span> <span class="w">Star</span></div>
+    <div id="s02-n2" class="hero" style="top:250px"><span class="c">2</span><span class="c">–</span><span class="c">3</span><span class="c">&nbsp;</span><span class="c">y</span><span class="c">r</span><span class="c">s</span></div>
+    <div id="s02-c2" class="sub big" style="top:610px"><span class="w">of</span> <span class="w">experience</span> <span class="w">asked,</span> <span class="w">even</span> <span class="w">for</span> <span class="w">entry-level</span> <span class="w">jobs</span></div>
+    <div id="s02-s2" class="src" style="top:700px"><span class="w">Study</span> <span class="w">cited</span> <span class="w">by</span> <span class="w">The</span> <span class="w">Daily</span> <span class="w">Star</span></div>
+  </div>
+  <script>
+
+const tl = gsap.timeline({ paused: true });
+const S = (s) => "#s02-" + s;
+function wIn(sel, t, gap) { tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: gap || 0.067, ease: "power4.out" }, t); }
+function wOut(sel, t) { tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.02, ease: "power3.in" }, t); }
+function cardIn(sel, t, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 40 : y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, t); }
+function fadeIn(sel, t, d) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.4, ease: "power2.inOut" }, t); }
+function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { const e = document.querySelector(sel); if (e) e.textContent = Math.round(o.v) + (suffix || ""); } }, t); }
+
+
+    tl.fromTo(S("n0 .c"), { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, stagger: 0.06, ease: "expo.out" }, 0.0);
+    wIn(S("c0 .w"), 0.5); wIn(S("s0 .w"), 1.0, 0.03);
+    wOut([S("n0 .c"), S("c0 .w"), S("s0 .w")], 3.05);
+    tl.fromTo(S("n1 .c"), { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, stagger: 0.06, ease: "expo.out" }, 3.43);
+    wIn(S("c1 .w"), 3.83); wIn(S("s1 .w"), 4.33, 0.03);
+    wOut([S("n1 .c"), S("c1 .w"), S("s1 .w")], 6.38);
+    tl.fromTo(S("n2 .c"), { opacity: 0, filter: "blur(10px)", y: 30 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.35, stagger: 0.06, ease: "expo.out" }, 6.76);
+    wIn(S("c2 .w"), 7.16); wIn(S("s2 .w"), 7.66, 0.03);
+    wOut([S("n2 .c"), S("c2 .w"), S("s2 .w")], 9.71);
+    tl.set({}, {}, 10);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>
