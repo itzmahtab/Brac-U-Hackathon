@@ -55,9 +55,9 @@ Next.js PWA (Bangla and English) → FastAPI → PostgreSQL with a skills graph 
 
 ## Team
 
-- [Name] · Team Leader · [University, department]
-- [Name] · [Role] · [University, department]
-- [Name] · [Role] · [University, department]
+- Mahtab Uddin Mahi · Team Leader · Dept. of CSE, Comilla University
+- Md Tareq Hasan · Team Member · Dept. of CSE, Comilla University
+- Abdullah Al Mahmud Emon · Team Member · Dept. of CSE, Comilla University
 
 ## License
 
