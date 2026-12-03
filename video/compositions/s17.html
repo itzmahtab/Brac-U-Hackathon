@@ -9,7 +9,7 @@
     .caret { color:#2dd4bf; margin-left:4px; }
     .url { position:absolute; left:0; right:0; top:640px; text-align:center; font-family:'JetBrains Mono', monospace; font-size:44px; color:#5eead4; }
     .foot2 { position:absolute; left:0; right:0; top:820px; text-align:center; font-size:30px; color:#b6c6d6; }
-    .ai { top:880px; font-size:28px; color:#8aa0b6; }
+    .ai { top:870px; font-size:28px; color:#8aa0b6; } .mu { top:920px; }
 
   </style>
   <div id="root" data-composition-id="s17" data-width="1920" data-height="1080">
@@ -20,6 +20,7 @@
     <div id="s17-url" class="url">skillloop-ai.vercel.app</div>
     <div id="s17-team" class="foot2">Team SkillLoop · CSE, Comilla University · Aethermind 2026</div>
     <div id="s17-ai" class="foot2 ai">Made with AI tools (Claude, HyperFrames) · product screens are the team's static mockup</div>
+    <div id="s17-mu" class="foot2 ai mu">Music: “Wallpaper” by Kevin MacLeod (incompetech.com), CC BY 4.0</div>
 
   </div>
   <script>
@@ -39,7 +40,7 @@ function count(sel, from, to, t, d, suffix) { const o = { v: from }; tl.to(o, { 
     tl.fromTo(S("tag .ch"), { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.045 }, 1.1);
     tl.fromTo(S("caret"), { opacity: 1 }, { opacity: 0, duration: 0.01, repeat: 7, yoyo: true, repeatDelay: 0.4 }, 1.0);
     tl.fromTo(S("url"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 2.3);
-    tl.fromTo([S("team"), S("ai")], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.2 }, 1.3);
+    tl.fromTo([S("team"), S("ai"), S("mu")], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.2 }, 1.3);
 
     tl.set({}, {}, 5);
     window.__timelines["s17"] = tl;

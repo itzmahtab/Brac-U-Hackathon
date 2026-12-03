@@ -556,6 +556,7 @@ scenes.append(scene("s17", 5, f"""
     <div id="s17-url" class="url">skillloop-ai.vercel.app</div>
     <div id="s17-team" class="foot2">{html.escape(TEAM)} · CSE, Comilla University · Aethermind 2026</div>
     <div id="s17-ai" class="foot2 ai">Made with AI tools (Claude, HyperFrames) · product screens are the team's static mockup</div>
+    <div id="s17-mu" class="foot2 ai mu">Music: “Wallpaper” by Kevin MacLeod (incompetech.com), CC BY 4.0</div>
 """, """
     .lock { position:absolute; left:0; right:0; top:290px; display:flex; align-items:center; justify-content:center; gap:36px; }
     #s17-logo { display:inline-block; } #s17-name { font-size:140px; font-weight:900; letter-spacing:-0.04em; display:inline-block; }
@@ -564,7 +565,7 @@ scenes.append(scene("s17", 5, f"""
     .caret { color:#2dd4bf; margin-left:4px; }
     .url { position:absolute; left:0; right:0; top:640px; text-align:center; font-family:'JetBrains Mono', monospace; font-size:44px; color:#5eead4; }
     .foot2 { position:absolute; left:0; right:0; top:820px; text-align:center; font-size:30px; color:#b6c6d6; }
-    .ai { top:880px; font-size:28px; color:#8aa0b6; }
+    .ai { top:870px; font-size:28px; color:#8aa0b6; } .mu { top:920px; }
 """, """
     fadeIn(S("ground"), 0, 0.35);
     tl.fromTo(S("logo"), { opacity: 0, scale: 0.3, rotation: -120 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "expo.out" }, 0.1);
@@ -572,7 +573,7 @@ scenes.append(scene("s17", 5, f"""
     tl.fromTo(S("tag .ch"), { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.045 }, 1.1);
     tl.fromTo(S("caret"), { opacity: 1 }, { opacity: 0, duration: 0.01, repeat: 7, yoyo: true, repeatDelay: 0.4 }, 1.0);
     tl.fromTo(S("url"), { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 2.3);
-    tl.fromTo([S("team"), S("ai")], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.2 }, 1.3);
+    tl.fromTo([S("team"), S("ai"), S("mu")], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.2 }, 1.3);
 """, dark=True))
 
 
@@ -592,7 +593,8 @@ fx += [(94.1, "pop", 0.55, 0), (96.8, "typing", 0.35, 0), (98.4, "pop", 0.5, 0),
 fx += [(103.25, "riser", 0.5, 1.0), (105.75, "impact-bass-1", 0.7, 0)]
 fx += [(119.9, "pop", 0.45, 0), (175.1, "impact-bass-2", 0.6, 0), (176.1, "typing", 0.3, 0)]
 fx.sort()
-audio = ""
+audio = """
+      <audio id="bgm" class="clip" src="assets/music/wallpaper.mp3" data-start="0" data-duration="180" data-media-start="0" data-volume="0.32" data-fade-in="0.3" data-fade-out="3" data-track-index="9"></audio>"""
 lanes_end = []
 for n, (t, name, vol, ms) in enumerate(fx):
     d = min(DUR[name] - ms, 2.5 if name == "riser" else DUR[name])

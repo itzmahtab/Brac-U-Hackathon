@@ -33,7 +33,7 @@ Screens:
 ## Other folders
 
 - `docs/`: idea briefs (PDF and their HTML source), the 7-slide Round 1 deck and the rendered pitch video.
-- `video/`: source of the 3-minute pitch video, built with [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML compositions rendered to MP4). Sound effects are from Pixabay (see `video/assets/sfx/CREDITS.md`).
+- `video/`: source of the 3-minute pitch video, built with [HyperFrames](https://github.com/heygen-com/hyperframes) (HTML compositions rendered to MP4). Sound effects are from Pixabay (see `video/assets/sfx/CREDITS.md`). Music: "Wallpaper" by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 ## Run locally
 
